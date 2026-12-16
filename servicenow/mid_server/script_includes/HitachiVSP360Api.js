@@ -43,7 +43,11 @@ HitachiVSP360Api.prototype = {
             var client;
             if (call == 'arrays') {
                 var found = this.findWorkingCredential(base, alias);
-                if (!found) { return this.error('No Basic Auth credential could log in to VSP 360 at ' + base + '. Put the client ID in User name and the client secret in Password.'); }
+                if (!found.client) {
+                    return this.error('No Basic Auth credential could log in to VSP 360 at ' + base +
+                        ' (tried ' + found.tried + (alias ? ' with alias ' + alias : '') + ': ' + found.reasons.join('; ') +
+                        '). Put the VSP 360 client ID in User name and the client secret in Password.');
+                }
                 client = found.client;
                 var listed = VSP360Discovery.listArrays(client);
                 for (var i = 0; i < listed.items.length; i++) {
@@ -78,22 +82,23 @@ HitachiVSP360Api.prototype = {
      * against the VSP 360 token endpoint and keeps the first one that works. */
     findWorkingCredential: function (base, alias) {
         var it = this.provider.iterator([this.credType], null, alias ? String(alias) : null, null);
-        var tried = 0;
+        var tried = 0, reasons = [];
         while (it.hasNext()) {
             tried++;
             var cred = it.next();
+            var id = String(this.credId(cred));
             var pair = this.userPass(cred);
-            if (!pair) { continue; }
+            if (!pair) { reasons.push(id + ': no user name or password'); continue; }
             var client = this.newClient(base, pair.user, pair.pass);
             try {
                 client.fetchToken();
-                return { client: client, credId: String(this.credId(cred)) };
+                return { client: client, credId: id, tried: tried, reasons: reasons };
             } catch (e) {
-                ms.log('HitachiVSP360Api: credential ' + this.credId(cred) + ' was refused by VSP 360: ' + e.message);
+                reasons.push(id + ': ' + (e && e.message ? e.message : e));
             }
         }
-        ms.log('HitachiVSP360Api: tried ' + tried + ' Basic Auth credential(s)' + (alias ? ' with alias ' + alias : ''));
-        return null;
+        ms.log('HitachiVSP360Api: no credential worked: ' + reasons.join('; '));
+        return { client: null, tried: tried, reasons: reasons };
     },
 
     clientForCredential: function (base, credId) {
