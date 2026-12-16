@@ -135,3 +135,15 @@ test('pages with nextToken like VSP 360 1.4 ({resources, total, nextToken})', ()
     assert.equal(res.arrays[0].pools[0].object_id.endsWith(':pool:undefined'), false);
   }
 });
+
+test('fills the extra CMDB attributes on every class', () => {
+  const a = D.discover(cfg(makeFake({ volumes: 5 }))).arrays[0];
+  assert.equal(a.array.vendor, 'Hitachi Vantara');
+  assert.equal(a.array.operational_status, '1');
+  assert.equal(a.pools[0].num_vols, '5');
+  assert.match(a.pools[0].short_description, /on Hitachi array S\/N 70249/);
+  assert.equal(a.volumes[0].state, 'in_use');
+  assert.match(a.volumes[0].label, /^VOL_\d+$/);
+  assert.match(a.volumes[0].correlation_id, /^vsp360:70249:ldev:/);
+  assert.equal(a.ports[0].vendor, 'Hitachi Vantara');
+});
