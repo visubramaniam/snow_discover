@@ -19,7 +19,7 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 | virtual_capacity | `subscribedCapacity` |
 | correlation_id | `vsp360:` + registry `vsp360DeviceId` |
 | comments | VSP 360 base URL (handed to phase 2) |
-| object_id | sys_id of the Discovery credential that worked (handed to phase 2, as the PowerMax pattern does) |
+| object_id | sys_id of the Discovery credential that worked (handed to phase 2) |
 
 ## Storage pool (`cmdb_ci_storage_pool`)
 

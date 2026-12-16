@@ -24,14 +24,14 @@ on `deviceType` and on the `sds` flag.
 ## 2. A management-server pattern, not an IP-classified one
 
 Method 1 classifies the array's management IP and runs the pattern against it. VSP 360 is a
-management server in front of many arrays, so this project follows ServiceNow's own EMC
-PowerMax (Unisphere) patterns: a **Serverless** discovery schedule runs phase 1 against VSP 360,
+management server in front of many arrays, so this project uses ServiceNow's two-phase
+management-server pattern design: a **Serverless** discovery schedule runs phase 1 against VSP 360,
 which creates one storage server CI per array; a pattern trigger rule then runs phase 2 once per
 array for pools, ports and volumes. No classifier or per-array credential is needed.
 
 The pattern's HTTP POST for the token, the paging and the credential lookup run in a MID Server
-Script Include called from a custom operation, the same way the out-of-box Pure Storage and
-PowerMax patterns do it.
+Script Include called from a custom operation, the same way ServiceNow's out-of-box storage
+patterns do it.
 
 ## 3. CMDB classes and relationships
 
