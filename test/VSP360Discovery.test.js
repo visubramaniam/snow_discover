@@ -126,3 +126,12 @@ test('stops paging when VSP 360 ignores offset and repeats the list', () => {
     assert.ok(fake.calls.length < 40, 'calls ' + fake.calls.length);
   }
 });
+
+test('pages with nextToken like VSP 360 1.4 ({resources, total, nextToken})', () => {
+  for (const volumes of [3, 100, 250]) {
+    const res = D.discover(cfg(makeFake({ tokenPaging: true, volumes })));
+    assert.equal(res.arrays[0].volumes.length, volumes);
+    assert.equal(new Set(res.arrays[0].volumes.map(v => v.object_id)).size, volumes);
+    assert.equal(res.arrays[0].pools[0].object_id.endsWith(':pool:undefined'), false);
+  }
+});

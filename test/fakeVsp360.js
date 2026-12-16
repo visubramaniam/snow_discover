@@ -70,6 +70,12 @@ function makeFake(opts = {}) {
       }
       if ((m = /^\/api\/v1\/fleet\/storage-systems\/([^/]+)\/(storage-pools|storage-ports|volumes)$/.exec(u.pathname))) {
         const src = { 'storage-pools': pools, 'storage-ports': ports, volumes: volumes }[m[2]][m[1]];
+        if (opts.tokenPaging) {
+          const start = Number(u.searchParams.get('nextToken') || 0);
+          const slice = src.slice(start, start + limit);
+          const nt = start + limit < src.length ? String(start + limit) : 'null';
+          return { status: 200, headers: {}, body: JSON.stringify({ resources: slice, total: String(src.length), nextToken: nt }) };
+        }
         const p = opts.ignoreOffset ? { slice: src, headers: {} } : page(src, req.url, limit, offset);
         return { status: 200, headers: opts.noHeaders ? {} : p.headers, body: JSON.stringify(opts.wrapKey ? { [opts.wrapKey]: p.slice, totalCount: src.length } : p.slice) };
       }

@@ -175,9 +175,9 @@ var VSP360Discovery = (function () {
      * keeps paging by offset until a page comes back empty.
      */
     /* A page of a collection: either a bare array or an object that wraps the
-     * array (VSP 360 releases differ, e.g. {"data": [...]} or {"items": [...]}).
+     * array (VSP 360 1.4 returns {"resources": [...], "total": n, "nextToken": t}).
      * Anything else is treated as an empty page, never as a row. */
-    var LIST_KEYS = ['data', 'items', 'storagePools', 'storagePorts', 'volumes', 'devices', 'content', 'resources'];
+    var LIST_KEYS = ['resources', 'data', 'items', 'storagePools', 'storagePorts', 'volumes', 'devices', 'content', 'resources'];
     function asList(data) {
         var i, k;
         if (isArray(data)) { return data; }
@@ -202,12 +202,23 @@ var VSP360Discovery = (function () {
         return null;
     }
 
+    function hasTokenField(data) {
+        return !!data && typeof data === 'object' && !isArray(data) && data.hasOwnProperty('nextToken');
+    }
+
+    function nextTokenOf(data) {
+        var t;
+        if (!hasTokenField(data)) { return ''; }
+        t = data.nextToken;
+        return (t === null || t === undefined || String(t) === 'null' || String(t) === '') ? '' : String(t);
+    }
+
     function isArray(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
 
     Client.prototype.getAll = function (path, pick) {
         var sep = path.indexOf('?') >= 0 ? '&' : '?';
         var url = path + sep + 'limit=' + PAGE_SIZE + '&offset=0';
-        var offset = 0, items = [], page, rows, next, guard = 0, total, firstKey, prevKey = null;
+        var offset = 0, items = [], page, rows, next, token, guard = 0, total, firstKey, prevKey = null;
         while (url && guard++ < 10000) {
             page = this.get(url);
             rows = asList(pick ? pick(page.data) : page.data);
@@ -218,9 +229,14 @@ var VSP360Discovery = (function () {
             items = items.concat(rows);
             total = totalOf(page.data);
             next = nextLink(header(page.headers, 'link'));
+            token = nextTokenOf(page.data);
             if (next) {
                 url = next;
-            } else if (header(page.headers, 'link') === null && rows.length > 0 &&
+            } else if (token) {
+                /* VSP 360 1.4 ignores offset and pages with nextToken. */
+                url = (total !== null && items.length >= total) ? null :
+                    path + sep + 'limit=' + PAGE_SIZE + '&nextToken=' + encodeURIComponent(token);
+            } else if (header(page.headers, 'link') === null && rows.length > 0 && !hasTokenField(page.data) &&
                        (total === null || items.length < total)) {
                 offset += PAGE_SIZE;
                 url = path + sep + 'limit=' + PAGE_SIZE + '&offset=' + offset;
