@@ -5,7 +5,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "preview": "node tools/preview.js"
   },
   "engines": { "node": ">=20" }
