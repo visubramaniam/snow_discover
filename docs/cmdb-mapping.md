@@ -9,14 +9,19 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 |---|---|
 | name | fleet `storageSystemName` (else registry `deviceName`) |
 | serial_number | fleet `deviceNumber` |
-| manufacturer | "Hitachi Vantara" |
-| model_id, model_number | fleet `model` (e.g. VSP One B85) |
+| manufacturer, vendor | "Hitachi Vantara" (resolved to a Company record, see below) |
+| model_id, model_number | fleet `model` (e.g. VSP One B85); `model_id` is resolved to a Hardware Model record |
+| category / subcategory | "Storage" / "Block storage" |
+| operational_status | Non-Operational when registry `connectivityStatus` is set and not CONNECTED, else Operational |
 | os / os_version / firmware_version | "SVOS" / fleet `firmwareVersion` / fleet `firmwareVersion` |
 | ip_address | `serviceIpAddress`, else `svpIpAddress`, else `gum1IpAddress`, else registry `host` |
 | physical_capacity | `totalUsableCapacity` |
 | used_physical_capacity, total_used_capacity | `usedCapacity` |
 | free_physical_capacity, total_free_capacity | `availableCapacity` |
 | virtual_capacity | `subscribedCapacity` |
+| disk_space | `totalUsableCapacity` in GiB |
+| ram | `cacheCapacity` in MB |
+| short_description | "Hitachi <model> S/N <serial> discovered through VSP 360" |
 | correlation_id | `vsp360:` + registry `vsp360DeviceId` |
 | comments | VSP 360 base URL (handed to phase 2) |
 | object_id | sys_id of the Discovery credential that worked (handed to phase 2) |
@@ -30,6 +35,12 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 | object_id | `<serial>:pool:<storagePoolId>` |
 | size_bytes / free_space_bytes | `capacityInBytes` / `capacityInBytes - usedCapacityInBytes` |
 | physical_capacity, size, free_space | the same in GiB |
+| disk_space, free_phys_capacity | size and free space in GiB |
+| num_vols | number of volumes whose `poolId` is this pool |
+| hosted_by | the array (relationship step) |
+| correlation_id | `vsp360:<serial>:pool:<storagePoolId>` |
+| short_description | "Pool <id> (<label>) on Hitachi array S/N <serial>" |
+| vendor | "Hitachi Vantara" |
 
 ## Storage port (`cmdb_ci_storage_port`), Fibre Channel only
 
@@ -40,6 +51,10 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 | speed | `speed` |
 | port_type | `portMode` (SCSI, NVME) |
 | port_role | `attributes` (TARGET_PORT, MCU_INITIATOR_PORT, …) |
+| attributes | `topology`, `type` and `securitySwitchEnabled`, as `topology=…,type=…,lun_security=…` |
+| correlation_id | `vsp360:<serial>:port:<storagePortId>` |
+| short_description | "Fibre Channel port <id> on Hitachi array S/N <serial>" |
+| vendor | "Hitachi Vantara" |
 
 ## Storage volume (`cmdb_ci_storage_volume`), one per LDEV
 
@@ -49,8 +64,26 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 | volume_id | `volumeId` as CU:LDEV hex (300 → 00:01:2C) |
 | object_id | `<serial>:ldev:<CU:LDEV>` |
 | size_bytes / used_size_bytes / free_space_bytes | `size` / `usedCapacity` / `availableCapacity` |
-| state | `status` |
+| state | in_use when `provisioningStatus` is ATTACHED, available when UNATTACHED |
+| label | `label` |
 | provisioning_type | thin when `attributes` has THIN, else thick |
 | lun | `luns` |
 | pool_id | `<serial>:pool:<poolId>` (joins to the pool's object_id) |
 | attributes | `attributes` (THIN, DRS, COMPRESSION, …) |
+| correlation_id | `vsp360:<serial>:ldev:<CU:LDEV>` |
+| short_description | "LDEV <id> in pool <pool> on Hitachi array S/N <serial> (<provisioning status>, <status>)" |
+| vendor | "Hitachi Vantara" |
+
+## Manufacturer, vendor and model references
+
+`manufacturer`, `vendor` and `model_id` are reference fields, and the pattern's *Parse JSON*
+step writes the names as plain text. The business rule **Hitachi VSP 360 - resolve make and
+model** (`sys_script` on `cmdb_ci`, before insert and update, only for CIs whose
+`correlation_id` starts with `vsp360:`) turns them into references with
+`MakeAndModelJS.fromNames()`, which finds or creates the *Hitachi Vantara* company and the
+hardware model (e.g. *VSP One B85*). Source:
+[`servicenow/business_rules/HitachiVSP360ResolveMakeAndModel.js`](../servicenow/business_rules/HitachiVSP360ResolveMakeAndModel.js).
+
+The rule runs when Discovery writes a change to a CI. CIs that were discovered before the rule
+was installed keep the text until they next change; saving them once (for example a list
+update that clears `vendor`) resolves them.

@@ -23,7 +23,10 @@ SMI-S/CIM providers or Configuration Manager servers are needed.
 
 Software-defined storage clusters (VSP One SDS), switches, hosts and hypervisors that are
 also registered in VSP 360 are skipped. iSCSI and NVMe/TCP ports are not mapped yet (they
-have no WWPN). See [docs/cmdb-mapping.md](docs/cmdb-mapping.md) for every field.
+have no WWPN). Every CI also gets `vendor`, `short_description` and a `correlation_id` that
+starts with `vsp360:`; arrays get `category`, `subcategory`, `disk_space`, `ram` and
+`operational_status`, pools `num_vols` and `free_phys_capacity`, and volumes `label` and
+`state` (in use or available). See [docs/cmdb-mapping.md](docs/cmdb-mapping.md) for every field.
 
 The relationships and identifiers follow the conventions of ServiceNow's out-of-box storage
 patterns, so the CIs reconcile through the standard Identification and Reconciliation
@@ -73,8 +76,9 @@ that can reach VSP 360 on HTTPS (443), and VSP 360 with a service account.
    import [`update_set/hitachi_vsp360_block_storage_discovery.xml`](update_set), preview and
    commit it. It contains the two patterns, the trigger rule and output configuration that make
    the first pattern start the second for each array, the pattern input parameters, the related
-   CI types, the custom operation, its ECC queue authorization policies and the two MID Server
-   Script Includes. It does not contain a credential or a schedule.
+   CI types, the custom operation, its ECC queue authorization policies, the two MID Server
+   Script Includes and a business rule that turns the manufacturer, vendor and model names into
+   references. It does not contain a credential or a schedule.
 3. **Credential.** *Discovery > Credentials > New > Basic Auth*: User name = VSP 360 client ID,
    Password = client secret. Optionally give it a credential alias and pass that alias as the
    `CredentialAlias` input below.
