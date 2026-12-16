@@ -71,8 +71,10 @@ that can reach VSP 360 on HTTPS (443), and VSP 360 with a service account.
    its client ID and client secret.
 2. **Import the update set.** In ServiceNow open *System Update Sets > Retrieved Update Sets*,
    import [`update_set/hitachi_vsp360_block_storage_discovery.xml`](update_set), preview and
-   commit it. It contains the two patterns, the trigger rule, the pattern input parameters, the
-   custom operation and the two MID Server Script Includes.
+   commit it. It contains the two patterns, the trigger rule and output configuration that make
+   the first pattern start the second for each array, the pattern input parameters, the related
+   CI types, the custom operation, its ECC queue authorization policies and the two MID Server
+   Script Includes. It does not contain a credential or a schedule.
 3. **Credential.** *Discovery > Credentials > New > Basic Auth*: User name = VSP 360 client ID,
    Password = client secret. Optionally give it a credential alias and pass that alias as the
    `CredentialAlias` input below.
@@ -81,7 +83,12 @@ that can reach VSP 360 on HTTPS (443), and VSP 360 with a service account.
 5. **Schedule.** *Discovery > Discovery Schedules > New*: Discover = **Serverless**, choose the
    MID Server, then add a *Serverless Execution Pattern* = "Hitachi VSP 360 - Block Storage
    Arrays" with `VSP360_address` = your VSP 360 host name or URL (and `CredentialAlias` if you
-   used one). Save and click **Discover now**, or set a run schedule.
+   used one). Leave *Run child patterns* checked so that the details pattern runs for each array.
+   Save and click **Discover now**, or set a run schedule.
+
+Tested on a lab VSP 360 with four registered block arrays: one run created
+4 storage servers, 5 storage pools, 48 FC ports, 951 volumes and about 1,000 relationships in
+about a minute.
 
 ## Check access before you import
 
@@ -100,7 +107,8 @@ npm test        # unit tests for the VSP 360 client and CMDB mapping (Node.js 20
 ```
 
 If you change the patterns in Pattern Designer, export the update set again and update the NDL
-in `servicenow/patterns` so the two stay in step.
+in `servicenow/patterns` so the two stay in step. `tools/build_update_set.py` turns a JSON dump of
+the update set's `sys_update_xml` rows into the XML in `update_set/`.
 
 ## Background
 

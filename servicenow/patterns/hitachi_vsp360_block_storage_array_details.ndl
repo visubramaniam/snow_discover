@@ -1,352 +1,352 @@
 pattern {
-metadata {
-id = "__P2_SYS_ID__"
-name = "Hitachi VSP 360 - Block Storage Array Details"
-description = "Runs for each array found by Hitachi VSP 360 - Block Storage Arrays. Reads the array, its storage pools, Fibre Channel ports and volumes (LDEVs) from VSP 360 and relates them to the Storage Server CI."
-citype = "cmdb_ci_storage_server"
-}
-identification {
-name = "VSP360 Array Details"
-entry_point {type = "*"}
-find_process_strategy {strategy = NONE}
-step {
-name = "Set VSP 360 address"
-set_attr {
-"vspUrl"
-get_attr {"storageData.comments"}
-}
-}
-step {
-name = "Set credential"
-set_attr {
-"vspCred"
-get_attr {"storageData.object_id"}
-}
-}
-step {
-name = "Set serial number"
-set_attr {
-"vspSerial"
-get_attr {"storageData.serial_number"}
-}
-}
-step {
-name = "Get array"
-custom_operation {
-attributes {
-attribute {
-name = "call"
-value = "array"
-}
-attribute {
-name = "url"
-value = get_attr {"vspUrl"}
-}
-attribute {
-name = "serial"
-value = get_attr {"vspSerial"}
-}
-attribute {
-name = "affinity"
-value = get_attr {"vspCred"}
-}
-attribute {
-name = "alias"
-value = ""
-}
-}
-sys_id_op = "__OP_SYS_ID__"
-to_var_names = "SystemVariable"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Stop on VSP 360 error"
-match {
-not_contains {
-get_attr {"SystemVariable"}
-"VSP360_ERROR"
-}
-terminate_op = graceful
-terminate_msg = "VSP 360 array details failed. See the MID Server log for HitachiVSP360Api messages."
-}
-}
-step {
-name = "Populate cmdb_ci_storage_server"
-custom_operation {
-attributes {
-attribute {
-name = "source"
-value = "SystemVariable"
-}
-attribute {
-name = "source_column"
-value = ""
-}
-attribute {
-name = "table_name"
-value = "cmdb_ci_storage_server"
-}
-attribute {
-name = "target_columns"
-value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id"
-}
-}
-sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
-to_var_names = "SystemVariable"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Get storage pools"
-custom_operation {
-attributes {
-attribute {
-name = "call"
-value = "pools"
-}
-attribute {
-name = "url"
-value = get_attr {"vspUrl"}
-}
-attribute {
-name = "serial"
-value = get_attr {"vspSerial"}
-}
-attribute {
-name = "affinity"
-value = get_attr {"vspCred"}
-}
-attribute {
-name = "alias"
-value = ""
-}
-}
-sys_id_op = "__OP_SYS_ID__"
-to_var_names = "PoolsJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Populate cmdb_ci_storage_pool"
-custom_operation {
-attributes {
-attribute {
-name = "source"
-value = "PoolsJson"
-}
-attribute {
-name = "source_column"
-value = ""
-}
-attribute {
-name = "table_name"
-value = "cmdb_ci_storage_pool"
-}
-attribute {
-name = "target_columns"
-value = "name:items.name,pool_id:items.pool_id,object_id:items.object_id,size_bytes:items.size_bytes,free_space_bytes:items.free_space_bytes,physical_capacity:items.physical_capacity,size:items.size,free_space:items.free_space,manufacturer:items.manufacturer"
-}
-}
-sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
-to_var_names = "PoolsJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Rel/Ref StorageServer And StoragePool"
-if {
-condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}
-on_true = relation_reference {
-table1_name = "cmdb_ci_storage_server"
-table2_name = "cmdb_ci_storage_pool"
-result_table_name = "StorageServerVsStoragePool"
-unmatched_lines = keep
-relation_type = "Contains::Contained by"
-ref_direction = parentToChild
-ref_field_name = "hosted_by"
-}
-on_false = nop {}
-}
-}
-step {
-name = "Get Fibre Channel ports"
-custom_operation {
-attributes {
-attribute {
-name = "call"
-value = "ports"
-}
-attribute {
-name = "url"
-value = get_attr {"vspUrl"}
-}
-attribute {
-name = "serial"
-value = get_attr {"vspSerial"}
-}
-attribute {
-name = "affinity"
-value = get_attr {"vspCred"}
-}
-attribute {
-name = "alias"
-value = ""
-}
-}
-sys_id_op = "__OP_SYS_ID__"
-to_var_names = "PortsJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Populate cmdb_ci_storage_port"
-custom_operation {
-attributes {
-attribute {
-name = "source"
-value = "PortsJson"
-}
-attribute {
-name = "source_column"
-value = ""
-}
-attribute {
-name = "table_name"
-value = "cmdb_ci_storage_port"
-}
-attribute {
-name = "target_columns"
-value = "name:items.name,wwpn:items.wwpn,speed:items.speed,port_type:items.port_type,port_role:items.port_role,manufacturer:items.manufacturer"
-}
-}
-sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
-to_var_names = "PortsJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Rel/Ref StorageServer And StoragePort"
-if {
-condition = is_not_empty {get_attr {"cmdb_ci_storage_port[*].name"}}
-on_true = relation_reference {
-table1_name = "cmdb_ci_storage_server"
-table2_name = "cmdb_ci_storage_port"
-result_table_name = "StorageServerVsStoragePort"
-unmatched_lines = keep
-relation_type = "Owns::Owned by"
-ref_direction = childToParent
-ref_field_name = "computer"
-}
-on_false = nop {}
-}
-}
-step {
-name = "Get volumes"
-custom_operation {
-attributes {
-attribute {
-name = "call"
-value = "volumes"
-}
-attribute {
-name = "url"
-value = get_attr {"vspUrl"}
-}
-attribute {
-name = "serial"
-value = get_attr {"vspSerial"}
-}
-attribute {
-name = "affinity"
-value = get_attr {"vspCred"}
-}
-attribute {
-name = "alias"
-value = ""
-}
-}
-sys_id_op = "__OP_SYS_ID__"
-to_var_names = "VolumesJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Populate cmdb_ci_storage_volume"
-custom_operation {
-attributes {
-attribute {
-name = "source"
-value = "VolumesJson"
-}
-attribute {
-name = "source_column"
-value = ""
-}
-attribute {
-name = "table_name"
-value = "cmdb_ci_storage_volume"
-}
-attribute {
-name = "target_columns"
-value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer"
-}
-}
-sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
-to_var_names = "VolumesJson"
-parsing_strategy = empty_strategy {}
-if_not_found_do = nop {}
-is_paginated = 0
-}
-}
-step {
-name = "Rel/Ref StorageServer And StorageVolume"
-if {
-condition = is_not_empty {get_attr {"cmdb_ci_storage_volume[*].name"}}
-on_true = relation_reference {
-table1_name = "cmdb_ci_storage_server"
-table2_name = "cmdb_ci_storage_volume"
-result_table_name = "StorageServerVsStorageVolume"
-unmatched_lines = keep
-relation_type = "Contains::Contained by"
-ref_direction = childToParent
-ref_field_name = "computer"
-}
-on_false = nop {}
-}
-}
-step {
-name = "Ref StorageVolume And StoragePool"
-if {
-condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}
-on_true = relation_reference {
-table1_name = "cmdb_ci_storage_volume"
-table2_name = "cmdb_ci_storage_pool"
-result_table_name = "StorageVolumeVsStoragePool"
-unmatched_lines = remove
-condition = eq {
-get_attr {"cmdb_ci_storage_pool[].object_id"}
-get_attr {"cmdb_ci_storage_volume[].pool_id"}
-}
-ref_direction = parentToChild
-ref_field_name = "provided_by"
-}
-on_false = nop {}
-}
-}
-}
+	metadata {
+		id = "c812f41be8e5e356434d3aa15fe3336b"
+		name = "Hitachi VSP 360 - Block Storage Array Details"
+		description = "Runs for each array found by Hitachi VSP 360 - Block Storage Arrays. Reads the array, its storage pools, Fibre Channel ports and volumes (LDEVs) from VSP 360 and relates them to the Storage Server CI."
+		citype = "cmdb_ci_storage_server"
+	}
+	identification {
+		name = "VSP360 Array Details"
+		entry_point {type = "*"}
+		find_process_strategy {strategy = NONE}
+		step {
+			name = "Set VSP 360 address"
+			set_attr {
+				"vspUrl"
+				get_attr {"storageData.comments"}
+			}
+		}
+		step {
+			name = "Set credential"
+			set_attr {
+				"vspCred"
+				get_attr {"storageData.object_id"}
+			}
+		}
+		step {
+			name = "Set serial number"
+			set_attr {
+				"vspSerial"
+				get_attr {"storageData.serial_number"}
+			}
+		}
+		step {
+			name = "Get array"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "call"
+						value = "array"
+					}
+					attribute {
+						name = "url"
+						value = get_attr {"vspUrl"}
+					}
+					attribute {
+						name = "serial"
+						value = get_attr {"vspSerial"}
+					}
+					attribute {
+						name = "affinity"
+						value = get_attr {"vspCred"}
+					}
+					attribute {
+						name = "alias"
+						value = ""
+					}
+				}
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"
+				to_var_names = "SystemVariable"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Stop on VSP 360 error"
+			match {
+				not_contains {
+					get_attr {"SystemVariable"}
+					"VSP360_ERROR"
+				}
+				terminate_op = graceful
+				terminate_msg = "VSP 360 array details failed. See the MID Server log for HitachiVSP360Api messages."
+			}
+		}
+		step {
+			name = "Populate cmdb_ci_storage_server"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "source"
+						value = "SystemVariable"
+					}
+					attribute {
+						name = "source_column"
+						value = ""
+					}
+					attribute {
+						name = "table_name"
+						value = "cmdb_ci_storage_server"
+					}
+					attribute {
+						name = "target_columns"
+						value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id"
+					}
+				}
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
+				to_var_names = "SystemVariable"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Get storage pools"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "call"
+						value = "pools"
+					}
+					attribute {
+						name = "url"
+						value = get_attr {"vspUrl"}
+					}
+					attribute {
+						name = "serial"
+						value = get_attr {"vspSerial"}
+					}
+					attribute {
+						name = "affinity"
+						value = get_attr {"vspCred"}
+					}
+					attribute {
+						name = "alias"
+						value = ""
+					}
+				}
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"
+				to_var_names = "PoolsJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Populate cmdb_ci_storage_pool"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "source"
+						value = "PoolsJson"
+					}
+					attribute {
+						name = "source_column"
+						value = ""
+					}
+					attribute {
+						name = "table_name"
+						value = "cmdb_ci_storage_pool"
+					}
+					attribute {
+						name = "target_columns"
+						value = "name:items.name,pool_id:items.pool_id,object_id:items.object_id,size_bytes:items.size_bytes,free_space_bytes:items.free_space_bytes,physical_capacity:items.physical_capacity,size:items.size,free_space:items.free_space,manufacturer:items.manufacturer"
+					}
+				}
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
+				to_var_names = "PoolsJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Rel/Ref StorageServer And StoragePool"
+			if {
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}
+				on_true = relation_reference {
+					table1_name = "cmdb_ci_storage_server"
+					table2_name = "cmdb_ci_storage_pool"
+					result_table_name = "StorageServerVsStoragePool"
+					unmatched_lines = keep
+					relation_type = "Contains::Contained by"
+					ref_direction = parentToChild
+					ref_field_name = "hosted_by"
+				}
+				on_false = nop {}
+			}
+		}
+		step {
+			name = "Get Fibre Channel ports"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "call"
+						value = "ports"
+					}
+					attribute {
+						name = "url"
+						value = get_attr {"vspUrl"}
+					}
+					attribute {
+						name = "serial"
+						value = get_attr {"vspSerial"}
+					}
+					attribute {
+						name = "affinity"
+						value = get_attr {"vspCred"}
+					}
+					attribute {
+						name = "alias"
+						value = ""
+					}
+				}
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"
+				to_var_names = "PortsJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Populate cmdb_ci_storage_port"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "source"
+						value = "PortsJson"
+					}
+					attribute {
+						name = "source_column"
+						value = ""
+					}
+					attribute {
+						name = "table_name"
+						value = "cmdb_ci_storage_port"
+					}
+					attribute {
+						name = "target_columns"
+						value = "name:items.name,wwpn:items.wwpn,speed:items.speed,port_type:items.port_type,port_role:items.port_role,manufacturer:items.manufacturer"
+					}
+				}
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
+				to_var_names = "PortsJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Rel/Ref StorageServer And StoragePort"
+			if {
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_port[*].name"}}
+				on_true = relation_reference {
+					table1_name = "cmdb_ci_storage_server"
+					table2_name = "cmdb_ci_storage_port"
+					result_table_name = "StorageServerVsStoragePort"
+					unmatched_lines = keep
+					relation_type = "Owns::Owned by"
+					ref_direction = childToParent
+					ref_field_name = "computer"
+				}
+				on_false = nop {}
+			}
+		}
+		step {
+			name = "Get volumes"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "call"
+						value = "volumes"
+					}
+					attribute {
+						name = "url"
+						value = get_attr {"vspUrl"}
+					}
+					attribute {
+						name = "serial"
+						value = get_attr {"vspSerial"}
+					}
+					attribute {
+						name = "affinity"
+						value = get_attr {"vspCred"}
+					}
+					attribute {
+						name = "alias"
+						value = ""
+					}
+				}
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"
+				to_var_names = "VolumesJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Populate cmdb_ci_storage_volume"
+			custom_operation {
+				attributes {
+					attribute {
+						name = "source"
+						value = "VolumesJson"
+					}
+					attribute {
+						name = "source_column"
+						value = ""
+					}
+					attribute {
+						name = "table_name"
+						value = "cmdb_ci_storage_volume"
+					}
+					attribute {
+						name = "target_columns"
+						value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer"
+					}
+				}
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
+				to_var_names = "VolumesJson"
+				parsing_strategy = empty_strategy {}
+				if_not_found_do = nop {}
+				is_paginated = 0
+			}
+		}
+		step {
+			name = "Rel/Ref StorageServer And StorageVolume"
+			if {
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_volume[*].name"}}
+				on_true = relation_reference {
+					table1_name = "cmdb_ci_storage_server"
+					table2_name = "cmdb_ci_storage_volume"
+					result_table_name = "StorageServerVsStorageVolume"
+					unmatched_lines = keep
+					relation_type = "Contains::Contained by"
+					ref_direction = childToParent
+					ref_field_name = "computer"
+				}
+				on_false = nop {}
+			}
+		}
+		step {
+			name = "Ref StorageVolume And StoragePool"
+			if {
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}
+				on_true = relation_reference {
+					table1_name = "cmdb_ci_storage_volume"
+					table2_name = "cmdb_ci_storage_pool"
+					result_table_name = "StorageVolumeVsStoragePool"
+					unmatched_lines = remove
+					condition = eq {
+						get_attr {"cmdb_ci_storage_pool[].object_id"}
+						get_attr {"cmdb_ci_storage_volume[].pool_id"}
+					}
+					ref_direction = parentToChild
+					ref_field_name = "provided_by"
+				}
+				on_false = nop {}
+			}
+		}
+	}
 }
