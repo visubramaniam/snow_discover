@@ -120,6 +120,7 @@ var VSP360Discovery = (function () {
             })
         });
         if (res.status === 400 || res.status === 401) {
+            var first = res;
             res = this.http.request({
                 method: 'POST',
                 url: url,
@@ -128,8 +129,9 @@ var VSP360Discovery = (function () {
                     'Accept': 'application/json',
                     'Authorization': 'Basic ' + base64(encodeURIComponent(this.clientId) + ':' + encodeURIComponent(this.clientSecret))
                 },
-                body: formEncode({ grant_type: 'client_credentials', scope: this.scope })
+                body: formEncode({ grant_type: 'client_credentials', client_id: this.clientId, scope: this.scope })
             });
+            if (res.status < 200 || res.status >= 300) { res = first; }
         }
         if (res.status < 200 || res.status >= 300) {
             var detail = String(res.body || '').replace(/\s+/g, ' ').slice(0, 200);
