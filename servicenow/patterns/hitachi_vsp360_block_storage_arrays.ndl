@@ -1,0 +1,84 @@
+pattern {
+metadata {
+id = "__P1_SYS_ID__"
+name = "Hitachi VSP 360 - Block Storage Arrays"
+description = "Logs in to Hitachi VSP 360 with OAuth2 client credentials (Basic Auth credential: User name = client ID, Password = client secret) and creates a Storage Server CI for every block storage array registered in VSP 360. The Hitachi VSP 360 - Block Storage Array Details pattern then runs for each array."
+citype = "cmdb_ci_storage_server"
+}
+identification {
+name = "VSP360 Arrays"
+entry_point {type = "*"}
+find_process_strategy {strategy = NONE}
+step {
+name = "Get block arrays registered in VSP 360"
+custom_operation {
+attributes {
+attribute {
+name = "call"
+value = "arrays"
+}
+attribute {
+name = "url"
+value = get_attr {"VSP360_address"}
+}
+attribute {
+name = "serial"
+value = ""
+}
+attribute {
+name = "affinity"
+value = ""
+}
+attribute {
+name = "alias"
+value = get_attr {"CredentialAlias"}
+}
+}
+sys_id_op = "__OP_SYS_ID__"
+to_var_names = "SystemVariable"
+parsing_strategy = empty_strategy {}
+if_not_found_do = nop {}
+is_paginated = 0
+}
+}
+step {
+name = "Stop on VSP 360 error"
+match {
+not_contains {
+get_attr {"SystemVariable"}
+"VSP360_ERROR"
+}
+terminate_op = graceful
+terminate_msg = "VSP 360 discovery failed. See the MID Server log for HitachiVSP360Api messages."
+}
+}
+step {
+name = "Populate cmdb_ci_storage_server"
+custom_operation {
+attributes {
+attribute {
+name = "source"
+value = "SystemVariable"
+}
+attribute {
+name = "source_column"
+value = ""
+}
+attribute {
+name = "table_name"
+value = "cmdb_ci_storage_server"
+}
+attribute {
+name = "target_columns"
+value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id"
+}
+}
+sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"
+to_var_names = "SystemVariable"
+parsing_strategy = empty_strategy {}
+if_not_found_do = nop {}
+is_paginated = 0
+}
+}
+}
+}
