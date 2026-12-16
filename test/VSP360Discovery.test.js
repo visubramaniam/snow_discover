@@ -100,3 +100,38 @@ test('falls back to client_secret_basic when the form body is refused', () => {
   assert.equal(fake.calls.length, 2);
   assert.match(fake.calls[1].headers.Authorization, /^Basic /);
 });
+
+test('reads collections wrapped in an object, as some VSP 360 releases return', () => {
+  for (const wrapKey of ['data', 'items', 'storagePools']) {
+    for (const noHeaders of [false, true]) {
+      const res = D.discover(cfg(makeFake({ wrapKey, noHeaders, volumes: 150 })));
+      assert.equal(res.arrays[0].pools.length, 1, wrapKey);
+      assert.equal(res.arrays[0].pools[0].object_id.endsWith(':pool:undefined'), false);
+      assert.equal(res.arrays[0].volumes.length, 150, wrapKey);
+    }
+  }
+});
+
+test('asList never turns a non-list response into a row', () => {
+  assert.deepEqual(D._internal.asList({ message: 'forbidden' }), []);
+  assert.deepEqual(D._internal.asList(null), []);
+  assert.deepEqual(D._internal.asList({ x: 1, rows: [1, 2] }), [1, 2]);
+});
+
+test('stops paging when VSP 360 ignores offset and repeats the list', () => {
+  for (const volumes of [3, 100, 250]) {
+    const fake = makeFake({ wrapKey: 'data', noHeaders: true, ignoreOffset: true, volumes });
+    const res = D.discover(cfg(fake));
+    assert.equal(res.arrays[0].volumes.length, volumes);
+    assert.ok(fake.calls.length < 40, 'calls ' + fake.calls.length);
+  }
+});
+
+test('pages with nextToken like VSP 360 1.4 ({resources, total, nextToken})', () => {
+  for (const volumes of [3, 100, 250]) {
+    const res = D.discover(cfg(makeFake({ tokenPaging: true, volumes })));
+    assert.equal(res.arrays[0].volumes.length, volumes);
+    assert.equal(new Set(res.arrays[0].volumes.map(v => v.object_id)).size, volumes);
+    assert.equal(res.arrays[0].pools[0].object_id.endsWith(':pool:undefined'), false);
+  }
+});

@@ -25,8 +25,8 @@ Software-defined storage clusters (VSP One SDS), switches, hosts and hypervisors
 also registered in VSP 360 are skipped. iSCSI and NVMe/TCP ports are not mapped yet (they
 have no WWPN). See [docs/cmdb-mapping.md](docs/cmdb-mapping.md) for every field.
 
-The relationships and identifiers follow ServiceNow's own storage patterns (Pure Storage,
-EMC PowerMax), so the CIs reconcile through the standard Identification and Reconciliation
+The relationships and identifiers follow the conventions of ServiceNow's out-of-box storage
+patterns, so the CIs reconcile through the standard Identification and Reconciliation
 Engine (IRE) rules for these classes.
 
 ## How it works
