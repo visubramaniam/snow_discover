@@ -174,14 +174,32 @@ var VSP360Discovery = (function () {
      * Follows the Link rel="next" header; if the adapter exposes no headers,
      * keeps paging by offset until a page comes back empty.
      */
+    /* A page of a collection: either a bare array or an object that wraps the
+     * array (VSP 360 releases differ, e.g. {"data": [...]} or {"items": [...]}).
+     * Anything else is treated as an empty page, never as a row. */
+    var LIST_KEYS = ['data', 'items', 'storagePools', 'storagePorts', 'volumes', 'devices', 'content', 'resources'];
+    function asList(data) {
+        var i, k;
+        if (isArray(data)) { return data; }
+        if (!data || typeof data !== 'object') { return []; }
+        for (i = 0; i < LIST_KEYS.length; i++) {
+            if (isArray(data[LIST_KEYS[i]])) { return data[LIST_KEYS[i]]; }
+        }
+        for (k in data) {
+            if (Object.prototype.hasOwnProperty.call(data, k) && isArray(data[k])) { return data[k]; }
+        }
+        return [];
+    }
+
+    function isArray(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+
     Client.prototype.getAll = function (path, pick) {
         var sep = path.indexOf('?') >= 0 ? '&' : '?';
         var url = path + sep + 'limit=' + PAGE_SIZE + '&offset=0';
         var offset = 0, items = [], page, rows, next, guard = 0;
         while (url && guard++ < 10000) {
             page = this.get(url);
-            rows = pick ? pick(page.data) : page.data;
-            rows = rows || [];
+            rows = asList(pick ? pick(page.data) : page.data);
             items = items.concat(rows);
             next = nextLink(header(page.headers, 'link'));
             if (next) {
@@ -419,7 +437,8 @@ var VSP360Discovery = (function () {
         listPortRows: listPortRows,
         listVolumeRows: listVolumeRows,
         discover: discover,
-        _internal: { base64: base64, nextLink: nextLink, ldevDisplayId: ldevDisplayId, colonWwn: colonWwn, toGiB: toGiB,
+        _internal: {
+            asList: asList, base64: base64, nextLink: nextLink, ldevDisplayId: ldevDisplayId, colonWwn: colonWwn, toGiB: toGiB,
             mapArray: mapArray, mapPool: mapPool, mapPort: mapPort, mapVolume: mapVolume }
     };
 })();
