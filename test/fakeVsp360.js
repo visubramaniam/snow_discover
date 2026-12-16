@@ -45,6 +45,12 @@ function makeFake(opts = {}) {
       const u = new URL(req.url);
       if (u.pathname === '/api/v1/vsp360/auth/token') {
         const body = new URLSearchParams(req.body);
+        if (opts.basicOnly) {
+          const ok = req.headers.Authorization === 'Basic ' + Buffer.from('id:secret').toString('base64');
+          if (!ok) return { status: 401, headers: {}, body: '{"error":"invalid_client"}' };
+          tokenN++;
+          return { status: 200, headers: {}, body: JSON.stringify({ access_token: 'tok' + tokenN, expires_in: 300 }) };
+        }
         if (body.get('client_id') !== 'id' || body.get('client_secret') !== 'secret' || body.get('grant_type') !== 'client_credentials') {
           return { status: 401, headers: {}, body: '{"error":"invalid_client"}' };
         }

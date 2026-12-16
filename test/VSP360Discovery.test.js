@@ -22,7 +22,7 @@ test('token request uses client credentials grant', () => {
 
 test('bad secret gives a clear error', () => {
   const fake = makeFake();
-  assert.throws(() => new D.Client({ ...cfg(fake), clientSecret: 'nope' }).fetchToken(), /token request failed \(HTTP 401\)/);
+  assert.throws(() => new D.Client({ ...cfg(fake), clientSecret: 'nope' }).fetchToken(), /token request failed \(HTTP 401: .*invalid_client/);
 });
 
 test('lists only block arrays, skipping SDS, hosts and switches', () => {
@@ -85,4 +85,18 @@ test('discover() returns every array with its children', () => {
 
 test('ldev ids are CU:LDEV hex', () => {
   assert.equal(D._internal.ldevDisplayId(0x1a2b3), '01:A2:B3');
+});
+
+test('base64 matches Node', () => {
+  for (const t of ['', 'a', 'ab', 'abc', 'client-id:s3cr3t/+=', 'ünïcode']) {
+    assert.equal(D._internal.base64(t), Buffer.from(t, 'utf8').toString('base64'));
+  }
+});
+
+test('falls back to client_secret_basic when the form body is refused', () => {
+  const fake = makeFake({ basicOnly: true });
+  const c = new D.Client(cfg(fake));
+  assert.equal(c.fetchToken(), 'tok1');
+  assert.equal(fake.calls.length, 2);
+  assert.match(fake.calls[1].headers.Authorization, /^Basic /);
 });

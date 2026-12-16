@@ -88,10 +88,29 @@ var VSP360Discovery = (function () {
         this.now = cfg.now || function () { return new Date().getTime(); };
     }
 
+    /* RFC 4648 base64 of an ASCII/UTF-8 string (Rhino has no btoa). */
+    function base64(text) {
+        var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+        var bytes = [], i, c, out = '';
+        text = unescape(encodeURIComponent(String(text)));
+        for (i = 0; i < text.length; i++) { bytes.push(text.charCodeAt(i) & 0xff); }
+        for (i = 0; i < bytes.length; i += 3) {
+            c = (bytes[i] << 16) | ((bytes[i + 1] || 0) << 8) | (bytes[i + 2] || 0);
+            out += chars.charAt((c >> 18) & 63) + chars.charAt((c >> 12) & 63) +
+                (i + 1 < bytes.length ? chars.charAt((c >> 6) & 63) : '=') +
+                (i + 2 < bytes.length ? chars.charAt(c & 63) : '=');
+        }
+        return out;
+    }
+
+    /* Client credentials grant. The secret goes in the form body
+     * (client_secret_post); if VSP 360 refuses that, it is retried once in an
+     * HTTP Basic header (client_secret_basic). */
     Client.prototype.fetchToken = function () {
+        var url = this.baseUrl + '/api/v1/vsp360/auth/token';
         var res = this.http.request({
             method: 'POST',
-            url: this.baseUrl + '/api/v1/vsp360/auth/token',
+            url: url,
             headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
             body: formEncode({
                 grant_type: 'client_credentials',
@@ -100,6 +119,18 @@ var VSP360Discovery = (function () {
                 scope: this.scope
             })
         });
+        if (res.status === 400 || res.status === 401) {
+            res = this.http.request({
+                method: 'POST',
+                url: url,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json',
+                    'Authorization': 'Basic ' + base64(encodeURIComponent(this.clientId) + ':' + encodeURIComponent(this.clientSecret))
+                },
+                body: formEncode({ grant_type: 'client_credentials', scope: this.scope })
+            });
+        }
         if (res.status < 200 || res.status >= 300) {
             var detail = String(res.body || '').replace(/\s+/g, ' ').slice(0, 200);
             throw new Error('VSP 360 token request failed (HTTP ' + res.status + (detail ? ': ' + detail : '') +
@@ -386,7 +417,7 @@ var VSP360Discovery = (function () {
         listPortRows: listPortRows,
         listVolumeRows: listVolumeRows,
         discover: discover,
-        _internal: { nextLink: nextLink, ldevDisplayId: ldevDisplayId, colonWwn: colonWwn, toGiB: toGiB,
+        _internal: { base64: base64, nextLink: nextLink, ldevDisplayId: ldevDisplayId, colonWwn: colonWwn, toGiB: toGiB,
             mapArray: mapArray, mapPool: mapPool, mapPort: mapPort, mapVolume: mapVolume }
     };
 })();

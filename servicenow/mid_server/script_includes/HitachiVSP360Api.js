@@ -94,7 +94,9 @@ HitachiVSP360Api.prototype = {
                 client.fetchToken();
                 return { client: client, credId: id, tried: tried, reasons: reasons };
             } catch (e) {
-                reasons.push(id + ': ' + (e && e.message ? e.message : e));
+                // Lengths only, never values, to help spot a pasted space or a swapped field.
+                reasons.push(id + ' (user name ' + pair.user.length + ' chars, password ' + pair.pass.length + ' chars): ' +
+                    (e && e.message ? e.message : e));
             }
         }
         ms.log('HitachiVSP360Api: no credential worked: ' + reasons.join('; '));
