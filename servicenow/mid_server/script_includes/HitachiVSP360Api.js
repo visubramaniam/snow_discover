@@ -35,6 +35,9 @@ HitachiVSP360Api.prototype = {
      */
     run: function (call, url, serial, affinity, alias) {
         try {
+            alias = this.blankIfNull(alias);
+            affinity = this.blankIfNull(affinity);
+            serial = this.blankIfNull(serial);
             var base = this.normalizeUrl(url);
             if (!base) { return this.error('No VSP 360 address was given'); }
             var client;
@@ -75,7 +78,9 @@ HitachiVSP360Api.prototype = {
      * against the VSP 360 token endpoint and keeps the first one that works. */
     findWorkingCredential: function (base, alias) {
         var it = this.provider.iterator([this.credType], null, alias ? String(alias) : null, null);
+        var tried = 0;
         while (it.hasNext()) {
+            tried++;
             var cred = it.next();
             var pair = this.userPass(cred);
             if (!pair) { continue; }
@@ -87,6 +92,7 @@ HitachiVSP360Api.prototype = {
                 ms.log('HitachiVSP360Api: credential ' + this.credId(cred) + ' was refused by VSP 360: ' + e.message);
             }
         }
+        ms.log('HitachiVSP360Api: tried ' + tried + ' Basic Auth credential(s)' + (alias ? ' with alias ' + alias : ''));
         return null;
     },
 
@@ -142,6 +148,13 @@ HitachiVSP360Api.prototype = {
                 return { status: Number(res.getStatusCode()), headers: {}, body: String(res.getBody() || '') };
             }
         };
+    },
+
+    /* Pattern attributes that were never set arrive as null or the text "null". */
+    blankIfNull: function (v) {
+        if (v === null || v === undefined) { return ''; }
+        var s = String(v);
+        return (s == 'null' || s == 'undefined') ? '' : s;
     },
 
     normalizeUrl: function (url) {

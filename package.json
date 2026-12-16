@@ -1,0 +1,12 @@
+{
+  "name": "snow-discover-vsp360",
+  "version": "1.0.0",
+  "description": "ServiceNow Discovery patterns that add Hitachi block storage arrays registered in VSP 360 to the CMDB",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/",
+    "preview": "node tools/preview.js"
+  },
+  "engines": { "node": ">=20" }
+}
