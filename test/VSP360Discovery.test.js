@@ -117,3 +117,12 @@ test('asList never turns a non-list response into a row', () => {
   assert.deepEqual(D._internal.asList(null), []);
   assert.deepEqual(D._internal.asList({ x: 1, rows: [1, 2] }), [1, 2]);
 });
+
+test('stops paging when VSP 360 ignores offset and repeats the list', () => {
+  for (const volumes of [3, 100, 250]) {
+    const fake = makeFake({ wrapKey: 'data', noHeaders: true, ignoreOffset: true, volumes });
+    const res = D.discover(cfg(fake));
+    assert.equal(res.arrays[0].volumes.length, volumes);
+    assert.ok(fake.calls.length < 40, 'calls ' + fake.calls.length);
+  }
+});

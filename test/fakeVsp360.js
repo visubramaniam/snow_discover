@@ -70,7 +70,7 @@ function makeFake(opts = {}) {
       }
       if ((m = /^\/api\/v1\/fleet\/storage-systems\/([^/]+)\/(storage-pools|storage-ports|volumes)$/.exec(u.pathname))) {
         const src = { 'storage-pools': pools, 'storage-ports': ports, volumes: volumes }[m[2]][m[1]];
-        const p = page(src, req.url, limit, offset);
+        const p = opts.ignoreOffset ? { slice: src, headers: {} } : page(src, req.url, limit, offset);
         return { status: 200, headers: opts.noHeaders ? {} : p.headers, body: JSON.stringify(opts.wrapKey ? { [opts.wrapKey]: p.slice, totalCount: src.length } : p.slice) };
       }
       return { status: 404, headers: {}, body: '' };

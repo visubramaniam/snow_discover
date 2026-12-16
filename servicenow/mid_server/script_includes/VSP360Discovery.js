@@ -191,20 +191,37 @@ var VSP360Discovery = (function () {
         return [];
     }
 
+    /* Total row count when the response wraps the list and states it. */
+    function totalOf(data) {
+        var keys = ['totalCount', 'total', 'count', 'totalItems'], i, n;
+        if (!data || typeof data !== 'object' || isArray(data)) { return null; }
+        for (i = 0; i < keys.length; i++) {
+            n = Number(data[keys[i]]);
+            if (data[keys[i]] !== undefined && !isNaN(n)) { return n; }
+        }
+        return null;
+    }
+
     function isArray(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
 
     Client.prototype.getAll = function (path, pick) {
         var sep = path.indexOf('?') >= 0 ? '&' : '?';
         var url = path + sep + 'limit=' + PAGE_SIZE + '&offset=0';
-        var offset = 0, items = [], page, rows, next, guard = 0;
+        var offset = 0, items = [], page, rows, next, guard = 0, total, firstKey, prevKey = null;
         while (url && guard++ < 10000) {
             page = this.get(url);
             rows = asList(pick ? pick(page.data) : page.data);
+            /* Some VSP 360 releases ignore offset and return the same page again. */
+            firstKey = rows.length ? JSON.stringify(rows[0]) : null;
+            if (firstKey !== null && firstKey === prevKey) { break; }
+            prevKey = firstKey;
             items = items.concat(rows);
+            total = totalOf(page.data);
             next = nextLink(header(page.headers, 'link'));
             if (next) {
                 url = next;
-            } else if (header(page.headers, 'link') === null && rows.length > 0) {
+            } else if (header(page.headers, 'link') === null && rows.length > 0 &&
+                       (total === null || items.length < total)) {
                 offset += PAGE_SIZE;
                 url = path + sep + 'limit=' + PAGE_SIZE + '&offset=' + offset;
             } else {
