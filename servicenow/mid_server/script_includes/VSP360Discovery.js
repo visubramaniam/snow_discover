@@ -101,7 +101,9 @@ var VSP360Discovery = (function () {
             })
         });
         if (res.status < 200 || res.status >= 300) {
-            throw new Error('VSP 360 token request failed (HTTP ' + res.status + '). Check the client ID and secret.');
+            var detail = String(res.body || '').replace(/\s+/g, ' ').slice(0, 200);
+            throw new Error('VSP 360 token request failed (HTTP ' + res.status + (detail ? ': ' + detail : '') +
+                '). Check the client ID and secret.');
         }
         var data = JSON.parse(res.body);
         if (!data.access_token) { throw new Error('VSP 360 token response had no access_token'); }
