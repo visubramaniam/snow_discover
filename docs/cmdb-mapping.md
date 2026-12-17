@@ -9,7 +9,7 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 |---|---|
 | name | fleet `storageSystemName` (else registry `deviceName`) |
 | serial_number | fleet `deviceNumber` |
-| manufacturer, vendor | "Hitachi Vantara" (resolved to a Company record, see below) |
+| manufacturer, vendor | "Hitachi Vantara", resolved to your existing Hitachi company record (see below) |
 | model_id, model_number | fleet `model` (e.g. VSP One B85); `model_id` is resolved to a Hardware Model record |
 | category / subcategory | "Storage" / "Block storage" |
 | operational_status | Non-Operational when registry `connectivityStatus` is set and not CONNECTED, else Operational |
@@ -80,8 +80,11 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 step writes the names as plain text. The business rule **Hitachi VSP 360 - resolve make and
 model** (`sys_script` on `cmdb_ci`, before insert and update, only for CIs whose
 `correlation_id` starts with `vsp360:`) turns them into references with
-`MakeAndModelJS.fromNames()`, which finds or creates the *Hitachi Vantara* company and the
-hardware model (e.g. *VSP One B85*). Source:
+`MakeAndModelJS.fromNames()`. It reuses an existing Hitachi company record: the first of
+*Hitachi* (any case, so *HITACHI* matches), *Hitachi Vantara*, *Hitachi Vantara LLC*,
+*Hitachi Data Systems* or *Hitachi, Ltd.* found in `core_company`, and creates *Hitachi Vantara*
+only when none exists. The hardware model (e.g. *VSP One B85*) is found or created under that
+company. Source:
 [`servicenow/business_rules/HitachiVSP360ResolveMakeAndModel.js`](../servicenow/business_rules/HitachiVSP360ResolveMakeAndModel.js).
 
 The rule runs when Discovery writes a change to a CI. CIs that were discovered before the rule

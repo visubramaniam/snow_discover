@@ -1781,10 +1781,25 @@ rtrn = api.run($call, $url, $serial, $affinity, $alias);
  * The discovery patterns send Manufacturer, Vendor and Model as text. Those are
  * reference fields, so this rule turns the text into references with the
  * platform's MakeAndModelJS (creating the company and model records if needed).
+ * An existing Hitachi company record is reused: the first of the names in
+ * HITACHI_NAMES found in core_company (matched without regard to case, so
+ * "HITACHI" matches "Hitachi") is used before a new one is created.
  * SPDX-License-Identifier: MIT
  */
 (function executeRule(current, previous) {
+    var HITACHI_NAMES = ['Hitachi', 'Hitachi Vantara', 'Hitachi Vantara LLC', 'Hitachi Data Systems', 'Hitachi, Ltd.'];
     function isSysId(v) { return /^[0-9a-f]{32}$/.test(String(v || '')); }
+    function existingMake(name) {
+        if (String(name).toLowerCase().indexOf('hitachi') !== 0) { return name; }
+        for (var i = 0; i &lt; HITACHI_NAMES.length; i++) {
+            var co = new GlideRecord('core_company');
+            co.addQuery('name', HITACHI_NAMES[i]);
+            co.setLimit(1);
+            co.query();
+            if (co.next()) { return co.getValue('name'); }
+        }
+        return name;
+    }
 
     var make = current.getValue('manufacturer');
     var vendor = current.getValue('vendor');
@@ -1793,6 +1808,7 @@ rtrn = api.run($call, $url, $serial, $affinity, $alias);
     if (!makeName &amp;&amp; !(model &amp;&amp; !isSysId(model))) { return; }
     if (!makeName) { makeName = current.manufacturer.getDisplayValue() || 'Hitachi Vantara'; }
 
+    makeName = existingMake(makeName);
     var modelName = model &amp;&amp; !isSysId(model) ? model : '';
     var mm = MakeAndModelJS.fromNames(makeName, modelName, 'hardware');
     var makeId = mm.getManufacturerSysID();
@@ -1805,23 +1821,23 @@ rtrn = api.run($call, $url, $serial, $affinity, $alias);
         current.setValue('model_id', modelId || '');
     }
 })(current, previous);
-]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 22:01:19&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;d20086042b95db10f3dff556c891bf2a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - resolve make and model&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_d20086042b95db10f3dff556c891bf2a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 22:01:19&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=d20086042b95db10f3dff556c891bf2a"/&gt;&lt;/record_update&gt;</payload>
-<payload_hash>1526893248</payload_hash>
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 22:01:19&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;d20086042b95db10f3dff556c891bf2a&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - resolve make and model&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_d20086042b95db10f3dff556c891bf2a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-17 02:30:15&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=d20086042b95db10f3dff556c891bf2a"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1631353581</payload_hash>
 <remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
 <replace_on_upgrade>false</replace_on_upgrade>
 <sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 22:01:19</sys_created_on>
-<sys_id>520086042b95db10f3dff556c891bf2e</sys_id>
+<sys_created_on>2026-12-17 02:30:15</sys_created_on>
+<sys_id>259dbac093599b10d3c735f48aba104f</sys_id>
 <sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a280dfc9ae0000001</sys_recorded_at>
+<sys_recorded_at>1a281d600110000001</sys_recorded_at>
 <sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 22:01:19</sys_updated_on>
+<sys_updated_on>2026-12-17 02:33:23</sys_updated_on>
 <table>cmdb_ci</table>
 <target_name>Hitachi VSP 360 - resolve make and model</target_name>
 <type>Business Rule</type>
 <update_domain>global</update_domain>
-<update_guid>5a008604bd95db100933f8b8d6d3822d</update_guid>
-<update_guid_history>5a008604bd95db100933f8b8d6d3822d:1526893248</update_guid_history>
+<update_guid>ad9dbac08c599b10fc531e537942f54e</update_guid>
+<update_guid_history>ad9dbac08c599b10fc531e537942f54e:-1631353581,5a008604bd95db100933f8b8d6d3822d:1526893248</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>
