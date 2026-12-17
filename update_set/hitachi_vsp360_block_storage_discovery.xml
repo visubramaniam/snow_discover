@@ -35,221 +35,6 @@
 <application display_value="Global">global</application>
 <category>customer</category>
 <comments/>
-<name>sa_custom_operation_d6c46588931d5b10d3c735f48aba10ef</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation"&gt;&lt;sa_custom_operation action="INSERT_OR_UPDATE"&gt;&lt;description&gt;Calls Hitachi VSP 360 from the MID Server (HitachiVSP360Api). call = arrays | array | pools | ports | volumes&lt;/description&gt;&lt;is_pagination_capable&gt;false&lt;/is_pagination_capable&gt;&lt;name&gt;HitachiVSP360Operation&lt;/name&gt;&lt;script&gt;&lt;![CDATA[/*
- * Custom operation "HitachiVSP360Operation" (sa_custom_operation), run on the MID Server
- * by the Hitachi VSP 360 discovery patterns. Parameters: call, url, serial, affinity, alias.
- * SPDX-License-Identifier: MIT
- */
-var api = new HitachiVSP360Api();
-rtrn = api.run($call, $url, $serial, $affinity, $alias);
-]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sa_custom_operation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;HitachiVSP360Operation&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_d6c46588931d5b10d3c735f48aba10ef&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;/sa_custom_operation&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-1996345887</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:17</sys_created_on>
-<sys_id>56c4a588931d5b10d3c735f48aba1008</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072cdad0000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
-<table/>
-<target_name>HitachiVSP360Operation</target_name>
-<type>Custom Operations</type>
-<update_domain>global</update_domain>
-<update_guid>5ec4a588a21d5b10807f0a16d48efe07</update_guid>
-<update_guid_history>5ec4a588a21d5b10807f0a16d48efe07:-1996345887</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>ecc_queue_authorization_policy_aec4a588931d5b10d3c735f48aba1066</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;21a5a7eac3caa200adce9624a1d3ae52&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script_include&lt;/current_executor_table&gt;&lt;initiator&gt;0ed93f52c3231200d7dc154d81d3ae1f&lt;/initiator&gt;&lt;initiator_package&gt;com.snc.pattern.designer&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_script&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;aec4a588931d5b10d3c735f48aba1066&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;21a5a7eac3caa200adce9624a1d3ae52&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_aec4a588931d5b10d3c735f48aba1066&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;transaction_type&gt;REST&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
-<payload_hash>782641913</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:17</sys_created_on>
-<sys_id>62c4a588931d5b10d3c735f48aba1069</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072cf180000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
-<table/>
-<target_name>21a5a7eac3caa200adce9624a1d3ae52</target_name>
-<type>ECC Queue Authorization Policy</type>
-<update_domain>global</update_domain>
-<update_guid>aac4a588891d5b1011d093d231e9d068</update_guid>
-<update_guid_history>aac4a588891d5b1011d093d231e9d068:782641913</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>ecc_queue_authorization_policy_dac4a588931d5b10d3c735f48aba1027</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;23f17850a9fe15610131e29a13a7f174&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script&lt;/current_executor_table&gt;&lt;initiator&gt;0ed93f52c3231200d7dc154d81d3ae1f&lt;/initiator&gt;&lt;initiator_package&gt;com.snc.pattern.designer&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_script&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;dac4a588931d5b10d3c735f48aba1027&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;23f17850a9fe15610131e29a13a7f174&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_dac4a588931d5b10d3c735f48aba1027&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;transaction_type&gt;REST&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
-<payload_hash>1139285142</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:17</sys_created_on>
-<sys_id>16c4a588931d5b10d3c735f48aba102b</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072ce920000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
-<table/>
-<target_name>23f17850a9fe15610131e29a13a7f174</target_name>
-<type>ECC Queue Authorization Policy</type>
-<update_domain>global</update_domain>
-<update_guid>1ec4a588de1d5b1073914cb41c87b72a</update_guid>
-<update_guid_history>1ec4a588de1d5b1073914cb41c87b72a:1139285142</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_custom_operation_param_e6c4a588931d5b10d3c735f48aba106f</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;VSP 360 address&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;name&gt;url&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;200&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;e6c4a588931d5b10d3c735f48aba106f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;url&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_e6c4a588931d5b10d3c735f48aba106f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-664199281</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:17</sys_created_on>
-<sys_id>2ec4a588931d5b10d3c735f48aba1079</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072d0180000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
-<table/>
-<target_name>url</target_name>
-<type>Custom Operation Parameters</type>
-<update_domain>global</update_domain>
-<update_guid>66c4a588621d5b10f12cf43d4026d479</update_guid>
-<update_guid_history>66c4a588621d5b10f12cf43d4026d479:-664199281</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_custom_operation_param_9ec4a588931d5b10d3c735f48aba100a</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Call&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;name&gt;call&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;100&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;9ec4a588931d5b10d3c735f48aba100a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;call&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_9ec4a588931d5b10d3c735f48aba100a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
-<payload_hash>756086816</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:17</sys_created_on>
-<sys_id>aac4a588931d5b10d3c735f48aba106c</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072cf300000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
-<table/>
-<target_name>call</target_name>
-<type>Custom Operation Parameters</type>
-<update_domain>global</update_domain>
-<update_guid>a2c4a5883a1d5b10f65d8f21a30fd76c</update_guid>
-<update_guid_history>a2c4a5883a1d5b10f65d8f21a30fd76c:756086816</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_custom_operation_param_a6c42d48931d5b10d3c735f48aba1004</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Credential alias&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;alias&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;500&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:18&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;a6c42d48931d5b10d3c735f48aba1004&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;alias&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_a6c42d48931d5b10d3c735f48aba1004&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:18&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-1478870844</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:18</sys_created_on>
-<sys_id>b2c4a588931d5b10d3c735f48aba10ef</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072d3210000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
-<table/>
-<target_name>alias</target_name>
-<type>Custom Operation Parameters</type>
-<update_domain>global</update_domain>
-<update_guid>bec4a588871d5b101a25b80e5a4355ee</update_guid>
-<update_guid_history>bec4a588871d5b101a25b80e5a4355ee:-1478870844</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_custom_operation_param_eac4a588931d5b10d3c735f48aba100f</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Array serial number&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;serial&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;300&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;eac4a588931d5b10d3c735f48aba100f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;serial&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_eac4a588931d5b10d3c735f48aba100f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
-<payload_hash>142331133</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:18</sys_created_on>
-<sys_id>a6c4a588931d5b10d3c735f48aba10af</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072d11f0000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
-<table/>
-<target_name>serial</target_name>
-<type>Custom Operation Parameters</type>
-<update_domain>global</update_domain>
-<update_guid>eec4a5880d1d5b10739dfcb69245f3ae</update_guid>
-<update_guid_history>eec4a5880d1d5b10739dfcb69245f3ae:142331133</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_custom_operation_param_2ac4a588931d5b10d3c735f48aba107d</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Credential sys_id&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;affinity&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;400&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:18&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;2ac4a588931d5b10d3c735f48aba107d&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;affinity&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_2ac4a588931d5b10d3c735f48aba107d&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:18&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
-<payload_hash>37680526</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:18</sys_created_on>
-<sys_id>2ac4a588931d5b10d3c735f48aba1086</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28072d2240000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
-<table/>
-<target_name>affinity</target_name>
-<type>Custom Operation Parameters</type>
-<update_domain>global</update_domain>
-<update_guid>62c4a588221d5b10dc3a54b012596a86</update_guid>
-<update_guid_history>62c4a588221d5b10dc3a54b012596a86:37680526</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
 <name>discovery_ptrn_lnch_param_def_39d42988931d5b10d3c735f48aba1085</name>
 <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="discovery_ptrn_lnch_param_def"&gt;&lt;discovery_ptrn_lnch_param_def action="INSERT_OR_UPDATE"&gt;&lt;is_global&gt;true&lt;/is_global&gt;&lt;key&gt;VSP360_address&lt;/key&gt;&lt;pattern display_value="Hitachi VSP 360 - Block Storage Arrays"&gt;0284138cbbc8493e766ad90d2038265e&lt;/pattern&gt;&lt;sys_class_name&gt;discovery_ptrn_lnch_param_def&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:31&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;39d42988931d5b10d3c735f48aba1085&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;VSP360_address&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;discovery_ptrn_lnch_param_def_39d42988931d5b10d3c735f48aba1085&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:31&lt;/sys_updated_on&gt;&lt;/discovery_ptrn_lnch_param_def&gt;&lt;/record_update&gt;</payload>
 <payload_hash>2119995260</payload_hash>
@@ -268,494 +53,6 @@ rtrn = api.run($call, $url, $serial, $affinity, $alias);
 <update_domain>global</update_domain>
 <update_guid>79d4a988541d5b1024a9db168428296d</update_guid>
 <update_guid_history>79d4a988541d5b1024a9db168428296d:2119995260</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_pattern_0284138cbbc8493e766ad90d2038265e</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_pattern"&gt;&lt;sa_pattern action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;ci_type&gt;cmdb_ci_storage_server&lt;/ci_type&gt;&lt;cpattern_type&gt;3&lt;/cpattern_type&gt;&lt;description/&gt;&lt;directory&gt;false&lt;/directory&gt;&lt;enforce_proc_classy&gt;false&lt;/enforce_proc_classy&gt;&lt;has_draft&gt;false&lt;/has_draft&gt;&lt;invoke_per_account&gt;false&lt;/invoke_per_account&gt;&lt;metadata_id&gt;0284138cbbc8493e766ad90d2038265e&lt;/metadata_id&gt;&lt;name&gt;Hitachi VSP 360 - Block Storage Arrays&lt;/name&gt;&lt;ndl&gt;pattern {&amp;#13;
-	metadata {&amp;#13;
-		id = "0284138cbbc8493e766ad90d2038265e"&amp;#13;
-		name = "Hitachi VSP 360 - Block Storage Arrays"&amp;#13;
-		description = "Logs in to Hitachi VSP 360 with OAuth2 client credentials (Basic Auth credential: User name = client ID, Password = client secret) and creates a Storage Server CI for every block storage array registered in VSP 360. The Hitachi VSP 360 - Block Storage Array Details pattern then runs for each array."&amp;#13;
-		citype = "cmdb_ci_storage_server"&amp;#13;
-	}&amp;#13;
-	identification {&amp;#13;
-		name = "VSP360 Arrays"&amp;#13;
-		entry_point {type = "*"}&amp;#13;
-		find_process_strategy {strategy = NONE}&amp;#13;
-		step {&amp;#13;
-			name = "Get block arrays registered in VSP 360"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "call"&amp;#13;
-						value = "arrays"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "url"&amp;#13;
-						value = get_attr {"VSP360_address"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "serial"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "affinity"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "alias"&amp;#13;
-						value = get_attr {"CredentialAlias"}&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
-				to_var_names = "SystemVariable"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Stop on VSP 360 error"&amp;#13;
-			match {&amp;#13;
-				not_contains {&amp;#13;
-					get_attr {"SystemVariable"}&amp;#13;
-					"VSP360_ERROR"&amp;#13;
-				}&amp;#13;
-				terminate_op = graceful&amp;#13;
-				terminate_msg = "VSP 360 discovery failed. See the MID Server log for HitachiVSP360Api messages."&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Populate cmdb_ci_storage_server"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "source"&amp;#13;
-						value = "SystemVariable"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "source_column"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "table_name"&amp;#13;
-						value = "cmdb_ci_storage_server"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "target_columns"&amp;#13;
-						value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id"&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
-				to_var_names = "SystemVariable"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-	}&amp;#13;
-}&amp;#13;
-&lt;/ndl&gt;&lt;parent/&gt;&lt;serverless&gt;true&lt;/serverless&gt;&lt;source/&gt;&lt;sync_to_mid&gt;true&lt;/sync_to_mid&gt;&lt;sys_class_name&gt;sa_pattern&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:26&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;0284138cbbc8493e766ad90d2038265e&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - Block Storage Arrays&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_pattern_0284138cbbc8493e766ad90d2038265e&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:26&lt;/sys_updated_on&gt;&lt;version/&gt;&lt;/sa_pattern&gt;&lt;/record_update&gt;</payload>
-<payload_hash>1444801926</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:31</sys_created_on>
-<sys_id>f9d4a988931d5b10d3c735f48aba1033</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a2807304300000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
-<table/>
-<target_name>Hitachi VSP 360 - Block Storage Arrays</target_name>
-<type>Discovery Patterns</type>
-<update_domain>global</update_domain>
-<update_guid>b5d4a988e61d5b105aba6c5e325a0d33</update_guid>
-<update_guid_history>b5d4a988e61d5b105aba6c5e325a0d33:1444801926</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sa_pattern_c812f41be8e5e356434d3aa15fe3336b</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_pattern"&gt;&lt;sa_pattern action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;ci_type&gt;cmdb_ci_storage_server&lt;/ci_type&gt;&lt;cpattern_type&gt;3&lt;/cpattern_type&gt;&lt;description/&gt;&lt;directory&gt;false&lt;/directory&gt;&lt;enforce_proc_classy&gt;false&lt;/enforce_proc_classy&gt;&lt;has_draft&gt;false&lt;/has_draft&gt;&lt;invoke_per_account&gt;false&lt;/invoke_per_account&gt;&lt;metadata_id&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/metadata_id&gt;&lt;name&gt;Hitachi VSP 360 - Block Storage Array Details&lt;/name&gt;&lt;ndl&gt;pattern {&amp;#13;
-	metadata {&amp;#13;
-		id = "c812f41be8e5e356434d3aa15fe3336b"&amp;#13;
-		name = "Hitachi VSP 360 - Block Storage Array Details"&amp;#13;
-		description = "Runs for each array found by Hitachi VSP 360 - Block Storage Arrays. Reads the array, its storage pools, Fibre Channel ports and volumes (LDEVs) from VSP 360 and relates them to the Storage Server CI."&amp;#13;
-		citype = "cmdb_ci_storage_server"&amp;#13;
-	}&amp;#13;
-	identification {&amp;#13;
-		name = "VSP360 Array Details"&amp;#13;
-		entry_point {type = "*"}&amp;#13;
-		find_process_strategy {strategy = NONE}&amp;#13;
-		step {&amp;#13;
-			name = "Set VSP 360 address"&amp;#13;
-			set_attr {&amp;#13;
-				"vspUrl"&amp;#13;
-				get_attr {"storageData.comments"}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Set credential"&amp;#13;
-			set_attr {&amp;#13;
-				"vspCred"&amp;#13;
-				get_attr {"storageData.object_id"}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Set serial number"&amp;#13;
-			set_attr {&amp;#13;
-				"vspSerial"&amp;#13;
-				get_attr {"storageData.serial_number"}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Get array"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "call"&amp;#13;
-						value = "array"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "url"&amp;#13;
-						value = get_attr {"vspUrl"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "serial"&amp;#13;
-						value = get_attr {"vspSerial"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "affinity"&amp;#13;
-						value = get_attr {"vspCred"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "alias"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
-				to_var_names = "SystemVariable"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Stop on VSP 360 error"&amp;#13;
-			match {&amp;#13;
-				not_contains {&amp;#13;
-					get_attr {"SystemVariable"}&amp;#13;
-					"VSP360_ERROR"&amp;#13;
-				}&amp;#13;
-				terminate_op = graceful&amp;#13;
-				terminate_msg = "VSP 360 array details failed. See the MID Server log for HitachiVSP360Api messages."&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Populate cmdb_ci_storage_server"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "source"&amp;#13;
-						value = "SystemVariable"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "source_column"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "table_name"&amp;#13;
-						value = "cmdb_ci_storage_server"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "target_columns"&amp;#13;
-						value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id"&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
-				to_var_names = "SystemVariable"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Get storage pools"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "call"&amp;#13;
-						value = "pools"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "url"&amp;#13;
-						value = get_attr {"vspUrl"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "serial"&amp;#13;
-						value = get_attr {"vspSerial"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "affinity"&amp;#13;
-						value = get_attr {"vspCred"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "alias"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
-				to_var_names = "PoolsJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Populate cmdb_ci_storage_pool"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "source"&amp;#13;
-						value = "PoolsJson"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "source_column"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "table_name"&amp;#13;
-						value = "cmdb_ci_storage_pool"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "target_columns"&amp;#13;
-						value = "name:items.name,pool_id:items.pool_id,object_id:items.object_id,size_bytes:items.size_bytes,free_space_bytes:items.free_space_bytes,physical_capacity:items.physical_capacity,size:items.size,free_space:items.free_space,manufacturer:items.manufacturer"&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
-				to_var_names = "PoolsJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Rel/Ref StorageServer And StoragePool"&amp;#13;
-			if {&amp;#13;
-				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}&amp;#13;
-				on_true = relation_reference {&amp;#13;
-					table1_name = "cmdb_ci_storage_server"&amp;#13;
-					table2_name = "cmdb_ci_storage_pool"&amp;#13;
-					result_table_name = "StorageServerVsStoragePool"&amp;#13;
-					unmatched_lines = keep&amp;#13;
-					relation_type = "Contains::Contained by"&amp;#13;
-					ref_direction = parentToChild&amp;#13;
-					ref_field_name = "hosted_by"&amp;#13;
-				}&amp;#13;
-				on_false = nop {}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Get Fibre Channel ports"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "call"&amp;#13;
-						value = "ports"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "url"&amp;#13;
-						value = get_attr {"vspUrl"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "serial"&amp;#13;
-						value = get_attr {"vspSerial"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "affinity"&amp;#13;
-						value = get_attr {"vspCred"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "alias"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
-				to_var_names = "PortsJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Populate cmdb_ci_storage_port"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "source"&amp;#13;
-						value = "PortsJson"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "source_column"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "table_name"&amp;#13;
-						value = "cmdb_ci_storage_port"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "target_columns"&amp;#13;
-						value = "name:items.name,wwpn:items.wwpn,speed:items.speed,port_type:items.port_type,port_role:items.port_role,manufacturer:items.manufacturer"&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
-				to_var_names = "PortsJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Rel/Ref StorageServer And StoragePort"&amp;#13;
-			if {&amp;#13;
-				condition = is_not_empty {get_attr {"cmdb_ci_storage_port[*].name"}}&amp;#13;
-				on_true = relation_reference {&amp;#13;
-					table1_name = "cmdb_ci_storage_server"&amp;#13;
-					table2_name = "cmdb_ci_storage_port"&amp;#13;
-					result_table_name = "StorageServerVsStoragePort"&amp;#13;
-					unmatched_lines = keep&amp;#13;
-					relation_type = "Owns::Owned by"&amp;#13;
-					ref_direction = childToParent&amp;#13;
-					ref_field_name = "computer"&amp;#13;
-				}&amp;#13;
-				on_false = nop {}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Get volumes"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "call"&amp;#13;
-						value = "volumes"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "url"&amp;#13;
-						value = get_attr {"vspUrl"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "serial"&amp;#13;
-						value = get_attr {"vspSerial"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "affinity"&amp;#13;
-						value = get_attr {"vspCred"}&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "alias"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
-				to_var_names = "VolumesJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Populate cmdb_ci_storage_volume"&amp;#13;
-			custom_operation {&amp;#13;
-				attributes {&amp;#13;
-					attribute {&amp;#13;
-						name = "source"&amp;#13;
-						value = "VolumesJson"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "source_column"&amp;#13;
-						value = ""&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "table_name"&amp;#13;
-						value = "cmdb_ci_storage_volume"&amp;#13;
-					}&amp;#13;
-					attribute {&amp;#13;
-						name = "target_columns"&amp;#13;
-						value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer"&amp;#13;
-					}&amp;#13;
-				}&amp;#13;
-				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
-				to_var_names = "VolumesJson"&amp;#13;
-				parsing_strategy = empty_strategy {}&amp;#13;
-				if_not_found_do = nop {}&amp;#13;
-				is_paginated = 0&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Rel/Ref StorageServer And StorageVolume"&amp;#13;
-			if {&amp;#13;
-				condition = is_not_empty {get_attr {"cmdb_ci_storage_volume[*].name"}}&amp;#13;
-				on_true = relation_reference {&amp;#13;
-					table1_name = "cmdb_ci_storage_server"&amp;#13;
-					table2_name = "cmdb_ci_storage_volume"&amp;#13;
-					result_table_name = "StorageServerVsStorageVolume"&amp;#13;
-					unmatched_lines = keep&amp;#13;
-					relation_type = "Contains::Contained by"&amp;#13;
-					ref_direction = childToParent&amp;#13;
-					ref_field_name = "computer"&amp;#13;
-				}&amp;#13;
-				on_false = nop {}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-		step {&amp;#13;
-			name = "Ref StorageVolume And StoragePool"&amp;#13;
-			if {&amp;#13;
-				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}&amp;#13;
-				on_true = relation_reference {&amp;#13;
-					table1_name = "cmdb_ci_storage_volume"&amp;#13;
-					table2_name = "cmdb_ci_storage_pool"&amp;#13;
-					result_table_name = "StorageVolumeVsStoragePool"&amp;#13;
-					unmatched_lines = remove&amp;#13;
-					condition = eq {&amp;#13;
-						get_attr {"cmdb_ci_storage_pool[].object_id"}&amp;#13;
-						get_attr {"cmdb_ci_storage_volume[].pool_id"}&amp;#13;
-					}&amp;#13;
-					ref_direction = parentToChild&amp;#13;
-					ref_field_name = "provided_by"&amp;#13;
-				}&amp;#13;
-				on_false = nop {}&amp;#13;
-			}&amp;#13;
-		}&amp;#13;
-	}&amp;#13;
-}&amp;#13;
-&lt;/ndl&gt;&lt;parent/&gt;&lt;serverless&gt;false&lt;/serverless&gt;&lt;source/&gt;&lt;sync_to_mid&gt;true&lt;/sync_to_mid&gt;&lt;sys_class_name&gt;sa_pattern&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:31&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - Block Storage Array Details&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_pattern_c812f41be8e5e356434d3aa15fe3336b&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:31&lt;/sys_updated_on&gt;&lt;version/&gt;&lt;/sa_pattern&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-956866164</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:31</sys_created_on>
-<sys_id>b9d4a988931d5b10d3c735f48aba1053</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28073057a0000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
-<table/>
-<target_name>Hitachi VSP 360 - Block Storage Array Details</target_name>
-<type>Discovery Patterns</type>
-<update_domain>global</update_domain>
-<update_guid>b5d4a9887d1d5b106eebed62ef215053</update_guid>
-<update_guid_history>b5d4a9887d1d5b106eebed62ef215053:-956866164</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>
@@ -808,268 +105,6 @@ rtrn = api.run($call, $url, $serial, $affinity, $alias);
 <update_domain>global</update_domain>
 <update_guid>35d4a988701d5b10b61f70b3a1715172</update_guid>
 <update_guid_history>35d4a988701d5b10b61f70b3a1715172:1320059266</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>sn_pattern_trigger_rule_0ad4a988931d5b10d3c735f48aba108b</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sn_pattern_trigger_rule"&gt;&lt;sn_pattern_trigger_rule action="INSERT_OR_UPDATE"&gt;&lt;batch_size&gt;1&lt;/batch_size&gt;&lt;parent_pattern_id display_value="Hitachi VSP 360 - Block Storage Arrays"&gt;0284138cbbc8493e766ad90d2038265e&lt;/parent_pattern_id&gt;&lt;pattern_id display_value="Hitachi VSP 360 - Block Storage Array Details"&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/pattern_id&gt;&lt;script/&gt;&lt;sys_class_name&gt;sn_pattern_trigger_rule&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:32&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;0ad4a988931d5b10d3c735f48aba108b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sn_pattern_trigger_rule_0ad4a988931d5b10d3c735f48aba108b&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:32&lt;/sys_updated_on&gt;&lt;use_filter_script&gt;false&lt;/use_filter_script&gt;&lt;/sn_pattern_trigger_rule&gt;&lt;/record_update&gt;</payload>
-<payload_hash>1156488266</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:02:32</sys_created_on>
-<sys_id>42d4a988931d5b10d3c735f48aba108e</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28073081e0000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:02:46</sys_updated_on>
-<table/>
-<target_name/>
-<type>Pattern Trigger Rule</type>
-<update_domain>global</update_domain>
-<update_guid>4ed4a988711d5b10aed4bc4e6c32a38d</update_guid>
-<update_guid_history>4ed4a988711d5b10aed4bc4e6c32a38d:1156488266</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>ecc_queue_authorization_policy_19d5a908931d5b10d3c735f48aba1070</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;d4b3cc5f0ab30156006855975fe03405&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script_include&lt;/current_executor_table&gt;&lt;initiator&gt;21021c8f0a0a0b8d00f3e3a1f3408f0b&lt;/initiator&gt;&lt;initiator_package&gt;com.glideapp.agent&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_ui_action&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:06:51&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;19d5a908931d5b10d3c735f48aba1070&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;d4b3cc5f0ab30156006855975fe03405&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_19d5a908931d5b10d3c735f48aba1070&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:06:51&lt;/sys_updated_on&gt;&lt;transaction_type&gt;UI&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
-<payload_hash>-1866336853</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:06:51</sys_created_on>
-<sys_id>91d5a908931d5b10d3c735f48aba1072</sys_id>
-<sys_mod_count>1</sys_mod_count>
-<sys_recorded_at>1a28076fbf70000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:17:58</sys_updated_on>
-<table/>
-<target_name>d4b3cc5f0ab30156006855975fe03405</target_name>
-<type>ECC Queue Authorization Policy</type>
-<update_domain>global</update_domain>
-<update_guid>9dd5a908a21d5b10954e401360483771</update_guid>
-<update_guid_history>9dd5a908a21d5b10954e401360483771:-1866336853</update_guid_history>
-<update_set display_value=""/>
-<view/>
-</sys_update_xml>
-<sys_update_xml action="INSERT_OR_UPDATE">
-<action>INSERT_OR_UPDATE</action>
-<application display_value="Global">global</application>
-<category>customer</category>
-<comments/>
-<name>ecc_agent_script_include_dec46588931d5b10d3c735f48aba10d9</name>
-<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_agent_script_include"&gt;&lt;ecc_agent_script_include action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;description&gt;Hitachi VSP 360 block storage discovery (github.com/visubramaniam/snow_discover)&lt;/description&gt;&lt;name&gt;HitachiVSP360Api&lt;/name&gt;&lt;script&gt;&lt;![CDATA[/*
- * HitachiVSP360Api - MID Server Script Include
- *
- * Glue between the "Hitachi VSP 360" discovery patterns and VSP360Discovery:
- * finds the VSP 360 client ID and secret in a Discovery "Basic Auth" credential
- * (User name = client ID, Password = client secret), calls VSP 360 over HTTPS
- * from the MID Server, and returns JSON of the form {"items": [...]} that the
- * pattern's "Parse JSON" step turns into CMDB tables.
- *
- * Requires the VSP360Discovery MID Server Script Include.
- *
- * SPDX-License-Identifier: MIT
- */
-var HitachiVSP360Api = Class.create();
-
-HitachiVSP360Api.ERROR_MARKER = 'VSP360_ERROR';
-
-HitachiVSP360Api.prototype = {
-
-    initialize: function () {
-        this.provider = Packages.com.snc.commons.credentials.CredentialsProviderFactory.getCredentialsProvider();
-        this.credType = Packages.com.snc.automation_common.integration.creds.CredentialType.fromDbString('basic_auth');
-    },
-
-    /* ---------------------------------------------------------------- */
-    /* Entry point for the custom operation                             */
-    /* ---------------------------------------------------------------- */
-
-    /**
-     * call:     arrays | array | pools | ports | volumes
-     * url:      VSP 360 address (host, host:port or https://host[:port])
-     * serial:   array serial number (all calls except "arrays")
-     * affinity: sys_id of the credential that worked (all calls except "arrays")
-     * alias:    optional credential alias to restrict the credentials tried
-     */
-    run: function (call, url, serial, affinity, alias) {
-        try {
-            alias = this.blankIfNull(alias);
-            affinity = this.blankIfNull(affinity);
-            serial = this.blankIfNull(serial);
-            var base = this.normalizeUrl(url);
-            if (!base) { return this.error('No VSP 360 address was given'); }
-            var client;
-            if (call == 'arrays') {
-                var found = this.findWorkingCredential(base, alias);
-                if (!found.client) {
-                    return this.error('No Basic Auth credential could log in to VSP 360 at ' + base +
-                        ' (tried ' + found.tried + (alias ? ' with alias ' + alias : '') + ': ' + found.reasons.join('; ') +
-                        '). Put the VSP 360 client ID in User name and the client secret in Password.');
-                }
-                client = found.client;
-                var listed = VSP360Discovery.listArrays(client);
-                for (var i = 0; i &lt; listed.items.length; i++) {
-                    // Handed to phase 2 through the trigger rule: credential to use.
-                    listed.items[i].object_id = found.credId;
-                }
-                this.logErrors(listed.errors);
-                return JSON.stringify({ items: listed.items, errors: listed.errors });
-            }
-
-            client = this.clientForCredential(base, affinity);
-            if (!client) { return this.error('Credential ' + affinity + ' was not found on the MID Server'); }
-            if (call == 'array') {
-                var a = VSP360Discovery.getArray(client, serial);
-                a.object_id = String(affinity);
-                return JSON.stringify({ items: [a] });
-            }
-            if (call == 'pools') { return JSON.stringify({ items: VSP360Discovery.listPoolRows(client, serial) }); }
-            if (call == 'ports') { return JSON.stringify({ items: VSP360Discovery.listPortRows(client, serial) }); }
-            if (call == 'volumes') { return JSON.stringify({ items: VSP360Discovery.listVolumeRows(client, serial) }); }
-            return this.error('Unknown call ' + call);
-        } catch (e) {
-            return this.error(String(e &amp;&amp; e.message ? e.message : e));
-        }
-    },
-
-    /* ---------------------------------------------------------------- */
-    /* Credentials                                                       */
-    /* ---------------------------------------------------------------- */
-
-    /* Tries each Basic Auth credential (optionally only those with the alias)
-     * against the VSP 360 token endpoint and keeps the first one that works. */
-    findWorkingCredential: function (base, alias) {
-        var it = this.provider.iterator([this.credType], null, alias ? String(alias) : null, null);
-        var tried = 0, reasons = [];
-        while (it.hasNext()) {
-            tried++;
-            var cred = it.next();
-            var id = String(this.credId(cred));
-            var pair = this.userPass(cred);
-            if (!pair) { reasons.push(id + ': no user name or password'); continue; }
-            var client = this.newClient(base, pair.user, pair.pass);
-            try {
-                client.fetchToken();
-                return { client: client, credId: id, tried: tried, reasons: reasons };
-            } catch (e) {
-                // Lengths only, never values, to help spot a pasted space or a swapped field.
-                reasons.push(id + ' (user name ' + pair.user.length + ' chars, password ' + pair.pass.length + ' chars): ' +
-                    (e &amp;&amp; e.message ? e.message : e));
-            }
-        }
-        ms.log('HitachiVSP360Api: no credential worked: ' + reasons.join('; '));
-        return { client: null, tried: tried, reasons: reasons };
-    },
-
-    clientForCredential: function (base, credId) {
-        if (!credId) { return null; }
-        var cred = this.provider.getCredentialByID(String(credId));
-        if (!cred) { return null; }
-        var pair = this.userPass(cred);
-        return pair ? this.newClient(base, pair.user, pair.pass) : null;
-    },
-
-    credId: function (cred) {
-        try { if (cred.getID) { return cred.getID(); } } catch (e) { /* fall through */ }
-        return cred.getAttribute('sys_id');
-    },
-
-    userPass: function (cred) {
-        var user = null, pass = null;
-        try { user = cred.getAttribute('user_name'); pass = cred.getAttribute('password'); } catch (e) { /* next */ }
-        if ((!user || !pass) &amp;&amp; cred.getUsername) {
-            try { user = cred.getUsername(); pass = cred.getPassword(); } catch (e2) { /* next */ }
-        }
-        if (!user || !pass) { return null; }
-        return { user: String(user), pass: String(pass) };
-    },
-
-    /* ---------------------------------------------------------------- */
-    /* HTTP                                                              */
-    /* ---------------------------------------------------------------- */
-
-    newClient: function (base, clientId, clientSecret) {
-        return new VSP360Discovery.Client({
-            url: base,
-            clientId: clientId,
-            clientSecret: clientSecret,
-            http: this.httpAdapter(),
-            log: function (m) { ms.log('HitachiVSP360Api: ' + m); }
-        });
-    },
-
-    /* Uses the MID Server's HTTPRequest, which applies the MID Server proxy and
-     * certificate settings. Response headers are not read, so collections are
-     * paged by offset until an empty page. */
-    httpAdapter: function () {
-        return {
-            request: function (req) {
-                var http = new Packages.com.glide.communications.HTTPRequest(req.url);
-                for (var h in req.headers) {
-                    if (req.headers.hasOwnProperty(h)) { http.addHeader(h, req.headers[h]); }
-                }
-                var res = req.method == 'POST' ? http.post(req.body || '') : http.get();
-                if (res == null) { throw new Error('No response from ' + req.url + ' (check MID Server connectivity and the VSP 360 certificate)'); }
-                return { status: Number(res.getStatusCode()), headers: {}, body: String(res.getBody() || '') };
-            }
-        };
-    },
-
-    /* Pattern attributes that were never set arrive as null or the text "null". */
-    blankIfNull: function (v) {
-        if (v === null || v === undefined) { return ''; }
-        var s = String(v);
-        return (s == 'null' || s == 'undefined') ? '' : s;
-    },
-
-    normalizeUrl: function (url) {
-        var u = String(url || '').replace(/^\s+|\s+$/g, '');
-        if (!u) { return ''; }
-        if (!/^https?:\/\//i.test(u)) { u = 'https://' + u; }
-        return u.replace(/\/+$/, '');
-    },
-
-    error: function (msg) {
-        ms.log('HitachiVSP360Api: ' + msg);
-        return JSON.stringify({ items: [], error: HitachiVSP360Api.ERROR_MARKER + ': ' + msg });
-    },
-
-    logErrors: function (errors) {
-        for (var i = 0; i &lt; (errors || []).length; i++) { ms.log('HitachiVSP360Api: ' + errors[i]); }
-    },
-
-    type: 'HitachiVSP360Api'
-};
-]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;ecc_agent_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:16&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;dec46588931d5b10d3c735f48aba10d9&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;HitachiVSP360Api&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_agent_script_include_dec46588931d5b10d3c735f48aba10d9&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:10:02&lt;/sys_updated_on&gt;&lt;/ecc_agent_script_include&gt;&lt;/record_update&gt;</payload>
-<payload_hash>725133827</payload_hash>
-<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
-<replace_on_upgrade>false</replace_on_upgrade>
-<sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:08:11</sys_created_on>
-<sys_id>bc262100935d5b10d3c735f48aba10fa</sys_id>
-<sys_mod_count>3</sys_mod_count>
-<sys_recorded_at>1a28079e8df0000001</sys_recorded_at>
-<sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:17:58</sys_updated_on>
-<table/>
-<target_name>HitachiVSP360Api</target_name>
-<type>MID Server Script Include</type>
-<update_domain>global</update_domain>
-<update_guid>cc96e140665d5b10b3aa3c0f6daabd32</update_guid>
-<update_guid_history>cc96e140665d5b10b3aa3c0f6daabd32:725133827,c2462500f45d5b10ef6bfb9957947ec7:499870566,b82621002f5d5b10f3ecf82da213a6fa:-237682732,16c46588591d5b107fb6066f70c9b8eb:655671720</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>
@@ -1403,17 +438,24 @@ var VSP360Discovery = (function () {
             virtual_capacity: toGiB(sys.subscribedCapacity),
             total_used_capacity: toGiB(used),
             total_free_capacity: toGiB(free),
+            disk_space: toGiB(total),
+            ram: sys.cacheCapacity ? String(Math.round(Number(sys.cacheCapacity) / 1048576)) : '',
+            vendor: MANUFACTURER,
+            category: 'Storage',
+            subcategory: 'Block storage',
+            operational_status: dev.connectivityStatus &amp;&amp; dev.connectivityStatus !== 'CONNECTED' ? '2' : '1',
             correlation_id: dev.vsp360DeviceId ? 'vsp360:' + dev.vsp360DeviceId : '',
             short_description: 'Hitachi ' + model + ' S/N ' + serial + ' discovered through VSP 360',
             comments: str(baseUrl)
         };
     }
 
-    function mapPool(serial, pool) {
+    function mapPool(serial, pool, volumeCount) {
         var size = Number(pool.capacityInBytes || 0), used = Number(pool.usedCapacityInBytes || 0);
         var free = Math.max(size - used, 0);
+        var name = str(pool.label || ('Pool ' + pool.storagePoolId));
         return {
-            name: str(pool.label || ('Pool ' + pool.storagePoolId)),
+            name: name,
             pool_id: str(pool.storagePoolId),
             object_id: poolKey(serial, pool.storagePoolId),
             size_bytes: str(size),
@@ -1421,7 +463,13 @@ var VSP360Discovery = (function () {
             physical_capacity: toGiB(size),
             size: toGiB(size) + ' GB',
             free_space: toGiB(free) + ' GB',
+            free_phys_capacity: toGiB(free),
+            disk_space: toGiB(size),
+            num_vols: volumeCount === undefined || volumeCount === null ? '' : String(volumeCount),
+            correlation_id: 'vsp360:' + poolKey(serial, pool.storagePoolId),
+            short_description: 'Pool ' + pool.storagePoolId + ' (' + name + ') on Hitachi array S/N ' + serial,
             manufacturer: MANUFACTURER,
+            vendor: MANUFACTURER,
             parent_serial_number: serial
         };
     }
@@ -1434,7 +482,13 @@ var VSP360Discovery = (function () {
             speed: str(port.speed),
             port_type: str(port.portMode),
             port_role: attrs.join(','),
+            attributes: [port.topology ? 'topology=' + port.topology : '', port.type ? 'type=' + port.type : '',
+                port.securitySwitchEnabled === undefined || port.securitySwitchEnabled === null ? '' : 'lun_security=' + port.securitySwitchEnabled]
+                .filter(function (x) { return x; }).join(','),
+            correlation_id: 'vsp360:' + serial + ':port:' + str(port.storagePortId),
+            short_description: 'Fibre Channel port ' + str(port.storagePortId) + ' on Hitachi array S/N ' + serial,
             manufacturer: MANUFACTURER,
+            vendor: MANUFACTURER,
             parent_serial_number: serial
         };
     }
@@ -1451,7 +505,12 @@ var VSP360Discovery = (function () {
             used_size_bytes: str(vol.usedCapacity),
             free_space_bytes: str(vol.availableCapacity),
             size: toGiB(size) + ' GB',
-            state: str(vol.status),
+            state: vol.provisioningStatus === 'ATTACHED' ? 'in_use' : (vol.provisioningStatus === 'UNATTACHED' ? 'available' : ''),
+            label: str(vol.label),
+            correlation_id: 'vsp360:' + serial + ':ldev:' + ldev,
+            short_description: 'LDEV ' + ldev + (vol.poolName ? ' in pool ' + vol.poolName : '') + ' on Hitachi array S/N ' + serial +
+                (vol.provisioningStatus ? ' (' + vol.provisioningStatus.toLowerCase() + (vol.status ? ', ' + String(vol.status).toLowerCase() : '') + ')' : ''),
+            vendor: MANUFACTURER,
             provisioning_type: attrs.indexOf('THIN') &gt;= 0 ? 'thin' : 'thick',
             storage_type: 'block',
             lun: (vol.luns || []).join(','),
@@ -1496,8 +555,17 @@ var VSP360Discovery = (function () {
     }
 
     function listPoolRows(client, serial) {
-        var pools = client.listPools(serial), out = [], i;
-        for (i = 0; i &lt; pools.length; i++) { out.push(mapPool(str(serial), pools[i])); }
+        var pools = client.listPools(serial), out = [], counts = {}, vols, i, k;
+        try {
+            vols = client.listVolumes(serial);
+            for (i = 0; i &lt; vols.length; i++) {
+                k = String(vols[i].poolId);
+                counts[k] = (counts[k] || 0) + 1;
+            }
+        } catch (e) { counts = null; }
+        for (i = 0; i &lt; pools.length; i++) {
+            out.push(mapPool(str(serial), pools[i], counts ? (counts[String(pools[i].storagePoolId)] || 0) : null));
+        }
         return out;
     }
 
@@ -1558,23 +626,337 @@ var VSP360Discovery = (function () {
 })();
 
 if (typeof module !== 'undefined' &amp;&amp; module.exports) { module.exports = VSP360Discovery; }
-]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;ecc_agent_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:16&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;8ec46588931d5b10d3c735f48aba1022&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;VSP360Discovery&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_agent_script_include_8ec46588931d5b10d3c735f48aba1022&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:10:36&lt;/sys_updated_on&gt;&lt;/ecc_agent_script_include&gt;&lt;/record_update&gt;</payload>
-<payload_hash>1912142630</payload_hash>
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;ecc_agent_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:16&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;8ec46588931d5b10d3c735f48aba1022&lt;/sys_id&gt;&lt;sys_mod_count&gt;7&lt;/sys_mod_count&gt;&lt;sys_name&gt;VSP360Discovery&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_agent_script_include_8ec46588931d5b10d3c735f48aba1022&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 21:58:28&lt;/sys_updated_on&gt;&lt;/ecc_agent_script_include&gt;&lt;/record_update&gt;</payload>
+<payload_hash>1942333500</payload_hash>
 <remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
 <replace_on_upgrade>false</replace_on_upgrade>
 <sys_created_by>vsubramaniam</sys_created_by>
-<sys_created_on>2026-12-16 20:09:19</sys_created_on>
-<sys_id>61666d00935d5b10d3c735f48aba1008</sys_id>
-<sys_mod_count>3</sys_mod_count>
-<sys_recorded_at>1a2807a6c9b0000001</sys_recorded_at>
+<sys_created_on>2026-12-16 21:58:29</sys_created_on>
+<sys_id>246f71402b95db10f3dff556c891bf19</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a280dd304b0000001</sys_recorded_at>
 <sys_updated_by>vsubramaniam</sys_updated_by>
-<sys_updated_on>2026-12-16 20:17:58</sys_updated_on>
+<sys_updated_on>2026-12-16 21:58:40</sys_updated_on>
 <table/>
 <target_name>VSP360Discovery</target_name>
 <type>MID Server Script Include</type>
 <update_domain>global</update_domain>
-<update_guid>5cb66940255d5b10466b9c8b5af0a0db</update_guid>
-<update_guid_history>5cb66940255d5b10466b9c8b5af0a0db:1912142630,4c966540f35d5b102de12276c212931e:165142662,ad666d00665d5b102301743cf968da07:-1311711153,d6c46588ad1d5b10f1127d73bb0752d4:858253163</update_guid_history>
+<update_guid>ac6f7140e395db10665b605f11659518</update_guid>
+<update_guid_history>ac6f7140e395db10665b605f11659518:1942333500,e8efe984e09d5b102983bf1eb11bfd82:2097478769,baeea904609d5b102c32d549b5a53e21:-683393653,135de540829d5b100e4268467119dbc7:-716606731,5cb66940255d5b10466b9c8b5af0a0db:1912142630,4c966540f35d5b102de12276c212931e:165142662,ad666d00665d5b102301743cf968da07:-1311711153,d6c46588ad1d5b10f1127d73bb0752d4:858253163</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_agent_script_include_dec46588931d5b10d3c735f48aba10d9</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_agent_script_include"&gt;&lt;ecc_agent_script_include action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;description&gt;Hitachi VSP 360 block storage discovery (github.com/visubramaniam/snow_discover)&lt;/description&gt;&lt;name&gt;HitachiVSP360Api&lt;/name&gt;&lt;script&gt;&lt;![CDATA[/*
+ * HitachiVSP360Api - MID Server Script Include
+ *
+ * Glue between the "Hitachi VSP 360" discovery patterns and VSP360Discovery:
+ * finds the VSP 360 client ID and secret in a Discovery "Basic Auth" credential
+ * (User name = client ID, Password = client secret), calls VSP 360 over HTTPS
+ * from the MID Server, and returns JSON of the form {"items": [...]} that the
+ * pattern's "Parse JSON" step turns into CMDB tables.
+ *
+ * Requires the VSP360Discovery MID Server Script Include.
+ *
+ * SPDX-License-Identifier: MIT
+ */
+var HitachiVSP360Api = Class.create();
+
+HitachiVSP360Api.ERROR_MARKER = 'VSP360_ERROR';
+
+HitachiVSP360Api.prototype = {
+
+    initialize: function () {
+        this.provider = Packages.com.snc.commons.credentials.CredentialsProviderFactory.getCredentialsProvider();
+        this.credType = Packages.com.snc.automation_common.integration.creds.CredentialType.fromDbString('basic_auth');
+    },
+
+    /* ---------------------------------------------------------------- */
+    /* Entry point for the custom operation                             */
+    /* ---------------------------------------------------------------- */
+
+    /**
+     * call:     arrays | array | pools | ports | volumes
+     * url:      VSP 360 address (host, host:port or https://host[:port])
+     * serial:   array serial number (all calls except "arrays")
+     * affinity: sys_id of the credential that worked (all calls except "arrays")
+     * alias:    optional credential alias to restrict the credentials tried
+     */
+    run: function (call, url, serial, affinity, alias) {
+        try {
+            alias = this.blankIfNull(alias);
+            affinity = this.blankIfNull(affinity);
+            serial = this.blankIfNull(serial);
+            var base = this.normalizeUrl(url);
+            if (!base) { return this.error('No VSP 360 address was given'); }
+            var client;
+            if (call == 'arrays') {
+                var found = this.findWorkingCredential(base, alias);
+                if (!found.client) {
+                    return this.error('No Basic Auth credential could log in to VSP 360 at ' + base +
+                        ' (tried ' + found.tried + (alias ? ' with alias ' + alias : '') + ': ' + found.reasons.join('; ') +
+                        '). Put the VSP 360 client ID in User name and the client secret in Password.');
+                }
+                client = found.client;
+                var listed = VSP360Discovery.listArrays(client);
+                for (var i = 0; i &lt; listed.items.length; i++) {
+                    // Handed to phase 2 through the trigger rule: credential to use.
+                    listed.items[i].object_id = found.credId;
+                }
+                this.logErrors(listed.errors);
+                return JSON.stringify({ items: listed.items, errors: listed.errors });
+            }
+
+            client = this.clientForCredential(base, affinity);
+            if (!client) { return this.error('Credential ' + affinity + ' was not found on the MID Server'); }
+            if (call == 'array') {
+                var a = VSP360Discovery.getArray(client, serial);
+                a.object_id = String(affinity);
+                return JSON.stringify({ items: [a] });
+            }
+            if (call == 'pools') { return JSON.stringify({ items: VSP360Discovery.listPoolRows(client, serial) }); }
+            if (call == 'ports') { return JSON.stringify({ items: VSP360Discovery.listPortRows(client, serial) }); }
+            if (call == 'volumes') { return JSON.stringify({ items: VSP360Discovery.listVolumeRows(client, serial) }); }
+            return this.error('Unknown call ' + call);
+        } catch (e) {
+            return this.error(String(e &amp;&amp; e.message ? e.message : e));
+        }
+    },
+
+    /* ---------------------------------------------------------------- */
+    /* Credentials                                                       */
+    /* ---------------------------------------------------------------- */
+
+    /* Tries each Basic Auth credential (optionally only those with the alias)
+     * against the VSP 360 token endpoint and keeps the first one that works. */
+    findWorkingCredential: function (base, alias) {
+        var it = this.provider.iterator([this.credType], null, alias ? String(alias) : null, null);
+        var tried = 0, reasons = [];
+        while (it.hasNext()) {
+            tried++;
+            var cred = it.next();
+            var id = String(this.credId(cred));
+            var pair = this.userPass(cred);
+            if (!pair) { reasons.push(id + ': no user name or password'); continue; }
+            var client = this.newClient(base, pair.user, pair.pass);
+            try {
+                client.fetchToken();
+                return { client: client, credId: id, tried: tried, reasons: reasons };
+            } catch (e) {
+                // Lengths only, never values, to help spot a pasted space or a swapped field.
+                reasons.push(id + ' (user name ' + pair.user.length + ' chars, password ' + pair.pass.length + ' chars): ' +
+                    (e &amp;&amp; e.message ? e.message : e));
+            }
+        }
+        ms.log('HitachiVSP360Api: no credential worked: ' + reasons.join('; '));
+        return { client: null, tried: tried, reasons: reasons };
+    },
+
+    clientForCredential: function (base, credId) {
+        if (!credId) { return null; }
+        var cred = this.provider.getCredentialByID(String(credId));
+        if (!cred) { return null; }
+        var pair = this.userPass(cred);
+        return pair ? this.newClient(base, pair.user, pair.pass) : null;
+    },
+
+    credId: function (cred) {
+        try { if (cred.getID) { return cred.getID(); } } catch (e) { /* fall through */ }
+        return cred.getAttribute('sys_id');
+    },
+
+    userPass: function (cred) {
+        var user = null, pass = null;
+        try { user = cred.getAttribute('user_name'); pass = cred.getAttribute('password'); } catch (e) { /* next */ }
+        if ((!user || !pass) &amp;&amp; cred.getUsername) {
+            try { user = cred.getUsername(); pass = cred.getPassword(); } catch (e2) { /* next */ }
+        }
+        if (!user || !pass) { return null; }
+        return { user: String(user), pass: String(pass) };
+    },
+
+    /* ---------------------------------------------------------------- */
+    /* HTTP                                                              */
+    /* ---------------------------------------------------------------- */
+
+    newClient: function (base, clientId, clientSecret) {
+        return new VSP360Discovery.Client({
+            url: base,
+            clientId: clientId,
+            clientSecret: clientSecret,
+            http: this.httpAdapter(),
+            log: function (m) { ms.log('HitachiVSP360Api: ' + m); }
+        });
+    },
+
+    /* Uses the MID Server's HTTPRequest, which applies the MID Server proxy and
+     * certificate settings. Response headers are not read, so collections are
+     * paged by offset until an empty page. */
+    httpAdapter: function () {
+        return {
+            request: function (req) {
+                var http = new Packages.com.glide.communications.HTTPRequest(req.url);
+                for (var h in req.headers) {
+                    if (req.headers.hasOwnProperty(h)) { http.addHeader(h, req.headers[h]); }
+                }
+                var res = req.method == 'POST' ? http.post(req.body || '') : http.get();
+                if (res == null) { throw new Error('No response from ' + req.url + ' (check MID Server connectivity and the VSP 360 certificate)'); }
+                return { status: Number(res.getStatusCode()), headers: {}, body: String(res.getBody() || '') };
+            }
+        };
+    },
+
+    /* Pattern attributes that were never set arrive as null or the text "null". */
+    blankIfNull: function (v) {
+        if (v === null || v === undefined) { return ''; }
+        var s = String(v);
+        return (s == 'null' || s == 'undefined') ? '' : s;
+    },
+
+    normalizeUrl: function (url) {
+        var u = String(url || '').replace(/^\s+|\s+$/g, '');
+        if (!u) { return ''; }
+        if (!/^https?:\/\//i.test(u)) { u = 'https://' + u; }
+        return u.replace(/\/+$/, '');
+    },
+
+    error: function (msg) {
+        ms.log('HitachiVSP360Api: ' + msg);
+        return JSON.stringify({ items: [], error: HitachiVSP360Api.ERROR_MARKER + ': ' + msg });
+    },
+
+    logErrors: function (errors) {
+        for (var i = 0; i &lt; (errors || []).length; i++) { ms.log('HitachiVSP360Api: ' + errors[i]); }
+    },
+
+    type: 'HitachiVSP360Api'
+};
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;ecc_agent_script_include&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:16&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;dec46588931d5b10d3c735f48aba10d9&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;HitachiVSP360Api&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_agent_script_include_dec46588931d5b10d3c735f48aba10d9&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:10:02&lt;/sys_updated_on&gt;&lt;/ecc_agent_script_include&gt;&lt;/record_update&gt;</payload>
+<payload_hash>725133827</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:08:11</sys_created_on>
+<sys_id>bc262100935d5b10d3c735f48aba10fa</sys_id>
+<sys_mod_count>3</sys_mod_count>
+<sys_recorded_at>1a28079e8df0000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:17:58</sys_updated_on>
+<table/>
+<target_name>HitachiVSP360Api</target_name>
+<type>MID Server Script Include</type>
+<update_domain>global</update_domain>
+<update_guid>cc96e140665d5b10b3aa3c0f6daabd32</update_guid>
+<update_guid_history>cc96e140665d5b10b3aa3c0f6daabd32:725133827,c2462500f45d5b10ef6bfb9957947ec7:499870566,b82621002f5d5b10f3ecf82da213a6fa:-237682732,16c46588591d5b107fb6066f70c9b8eb:655671720</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_queue_authorization_policy_19d5a908931d5b10d3c735f48aba1070</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;d4b3cc5f0ab30156006855975fe03405&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script_include&lt;/current_executor_table&gt;&lt;initiator&gt;21021c8f0a0a0b8d00f3e3a1f3408f0b&lt;/initiator&gt;&lt;initiator_package&gt;com.glideapp.agent&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_ui_action&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:06:51&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;19d5a908931d5b10d3c735f48aba1070&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;d4b3cc5f0ab30156006855975fe03405&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_19d5a908931d5b10d3c735f48aba1070&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:06:51&lt;/sys_updated_on&gt;&lt;transaction_type&gt;UI&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1866336853</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:06:51</sys_created_on>
+<sys_id>91d5a908931d5b10d3c735f48aba1072</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28076fbf70000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:17:58</sys_updated_on>
+<table/>
+<target_name>d4b3cc5f0ab30156006855975fe03405</target_name>
+<type>ECC Queue Authorization Policy</type>
+<update_domain>global</update_domain>
+<update_guid>9dd5a908a21d5b10954e401360483771</update_guid>
+<update_guid_history>9dd5a908a21d5b10954e401360483771:-1866336853</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_queue_authorization_policy_3384b9882b15db10f3dff556c891bf4f</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;d4b3cc5f0ab30156006855975fe03405&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script_include&lt;/current_executor_table&gt;&lt;initiator&gt;038209e80a0a0a8b004cb65ac8879313&lt;/initiator&gt;&lt;initiator_package&gt;com.glideapp.agent&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_ui_action&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 21:11:11&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;3384b9882b15db10f3dff556c891bf4f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;d4b3cc5f0ab30156006855975fe03405&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_3384b9882b15db10f3dff556c891bf4f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 21:11:11&lt;/sys_updated_on&gt;&lt;transaction_type&gt;UI&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1163380597</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 21:11:11</sys_created_on>
+<sys_id>3384b9882b15db10f3dff556c891bf52</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a280b1e3a50000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 21:11:11</sys_updated_on>
+<table/>
+<target_name>d4b3cc5f0ab30156006855975fe03405</target_name>
+<type>ECC Queue Authorization Policy</type>
+<update_domain>global</update_domain>
+<update_guid>3b84b9881315db1076ad444b6c660d51</update_guid>
+<update_guid_history>3b84b9881315db1076ad444b6c660d51:-1163380597</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_queue_authorization_policy_aec4a588931d5b10d3c735f48aba1066</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;21a5a7eac3caa200adce9624a1d3ae52&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script_include&lt;/current_executor_table&gt;&lt;initiator&gt;0ed93f52c3231200d7dc154d81d3ae1f&lt;/initiator&gt;&lt;initiator_package&gt;com.snc.pattern.designer&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_script&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;aec4a588931d5b10d3c735f48aba1066&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;21a5a7eac3caa200adce9624a1d3ae52&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_aec4a588931d5b10d3c735f48aba1066&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;transaction_type&gt;REST&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
+<payload_hash>782641913</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:17</sys_created_on>
+<sys_id>62c4a588931d5b10d3c735f48aba1069</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072cf180000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
+<table/>
+<target_name>21a5a7eac3caa200adce9624a1d3ae52</target_name>
+<type>ECC Queue Authorization Policy</type>
+<update_domain>global</update_domain>
+<update_guid>aac4a588891d5b1011d093d231e9d068</update_guid>
+<update_guid_history>aac4a588891d5b1011d093d231e9d068:782641913</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>ecc_queue_authorization_policy_dac4a588931d5b10d3c735f48aba1027</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="ecc_queue_authorization_policy"&gt;&lt;ecc_queue_authorization_policy action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;current_executor&gt;23f17850a9fe15610131e29a13a7f174&lt;/current_executor&gt;&lt;current_executor_table&gt;sys_script&lt;/current_executor_table&gt;&lt;initiator&gt;0ed93f52c3231200d7dc154d81d3ae1f&lt;/initiator&gt;&lt;initiator_package&gt;com.snc.pattern.designer&lt;/initiator_package&gt;&lt;initiator_table&gt;sys_script&lt;/initiator_table&gt;&lt;registered_application/&gt;&lt;result&gt;track&lt;/result&gt;&lt;scope&gt;global&lt;/scope&gt;&lt;script_type&gt;Scripted&lt;/script_type&gt;&lt;sys_class_name&gt;ecc_queue_authorization_policy&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_id&gt;dac4a588931d5b10d3c735f48aba1027&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;23f17850a9fe15610131e29a13a7f174&lt;/sys_name&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;ecc_queue_authorization_policy_dac4a588931d5b10d3c735f48aba1027&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;transaction_type&gt;REST&lt;/transaction_type&gt;&lt;/ecc_queue_authorization_policy&gt;&lt;/record_update&gt;</payload>
+<payload_hash>1139285142</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:17</sys_created_on>
+<sys_id>16c4a588931d5b10d3c735f48aba102b</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072ce920000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
+<table/>
+<target_name>23f17850a9fe15610131e29a13a7f174</target_name>
+<type>ECC Queue Authorization Policy</type>
+<update_domain>global</update_domain>
+<update_guid>1ec4a588de1d5b1073914cb41c87b72a</update_guid>
+<update_guid_history>1ec4a588de1d5b1073914cb41c87b72a:1139285142</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>
@@ -1687,6 +1069,657 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) { module.exports = 
 <application display_value="Global">global</application>
 <category>customer</category>
 <comments/>
+<name>sa_custom_operation_d6c46588931d5b10d3c735f48aba10ef</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation"&gt;&lt;sa_custom_operation action="INSERT_OR_UPDATE"&gt;&lt;description&gt;Calls Hitachi VSP 360 from the MID Server (HitachiVSP360Api). call = arrays | array | pools | ports | volumes&lt;/description&gt;&lt;is_pagination_capable&gt;false&lt;/is_pagination_capable&gt;&lt;name&gt;HitachiVSP360Operation&lt;/name&gt;&lt;script&gt;&lt;![CDATA[/*
+ * Custom operation "HitachiVSP360Operation" (sa_custom_operation), run on the MID Server
+ * by the Hitachi VSP 360 discovery patterns. Parameters: call, url, serial, affinity, alias.
+ * SPDX-License-Identifier: MIT
+ */
+var api = new HitachiVSP360Api();
+rtrn = api.run($call, $url, $serial, $affinity, $alias);
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sa_custom_operation&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;HitachiVSP360Operation&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_d6c46588931d5b10d3c735f48aba10ef&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;/sa_custom_operation&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1996345887</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:17</sys_created_on>
+<sys_id>56c4a588931d5b10d3c735f48aba1008</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072cdad0000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
+<table/>
+<target_name>HitachiVSP360Operation</target_name>
+<type>Custom Operations</type>
+<update_domain>global</update_domain>
+<update_guid>5ec4a588a21d5b10807f0a16d48efe07</update_guid>
+<update_guid_history>5ec4a588a21d5b10807f0a16d48efe07:-1996345887</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_custom_operation_param_2ac4a588931d5b10d3c735f48aba107d</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Credential sys_id&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;affinity&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;400&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:18&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;2ac4a588931d5b10d3c735f48aba107d&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;affinity&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_2ac4a588931d5b10d3c735f48aba107d&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:18&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
+<payload_hash>37680526</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:18</sys_created_on>
+<sys_id>2ac4a588931d5b10d3c735f48aba1086</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072d2240000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
+<table/>
+<target_name>affinity</target_name>
+<type>Custom Operation Parameters</type>
+<update_domain>global</update_domain>
+<update_guid>62c4a588221d5b10dc3a54b012596a86</update_guid>
+<update_guid_history>62c4a588221d5b10dc3a54b012596a86:37680526</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_custom_operation_param_9ec4a588931d5b10d3c735f48aba100a</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Call&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;name&gt;call&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;100&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;9ec4a588931d5b10d3c735f48aba100a&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;call&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_9ec4a588931d5b10d3c735f48aba100a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
+<payload_hash>756086816</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:17</sys_created_on>
+<sys_id>aac4a588931d5b10d3c735f48aba106c</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072cf300000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
+<table/>
+<target_name>call</target_name>
+<type>Custom Operation Parameters</type>
+<update_domain>global</update_domain>
+<update_guid>a2c4a5883a1d5b10f65d8f21a30fd76c</update_guid>
+<update_guid_history>a2c4a5883a1d5b10f65d8f21a30fd76c:756086816</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_custom_operation_param_a6c42d48931d5b10d3c735f48aba1004</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Credential alias&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;alias&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;500&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:18&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;a6c42d48931d5b10d3c735f48aba1004&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;alias&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_a6c42d48931d5b10d3c735f48aba1004&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:18&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1478870844</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:18</sys_created_on>
+<sys_id>b2c4a588931d5b10d3c735f48aba10ef</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072d3210000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
+<table/>
+<target_name>alias</target_name>
+<type>Custom Operation Parameters</type>
+<update_domain>global</update_domain>
+<update_guid>bec4a588871d5b101a25b80e5a4355ee</update_guid>
+<update_guid_history>bec4a588871d5b101a25b80e5a4355ee:-1478870844</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_custom_operation_param_e6c4a588931d5b10d3c735f48aba106f</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;VSP 360 address&lt;/label&gt;&lt;mandatory&gt;true&lt;/mandatory&gt;&lt;name&gt;url&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;200&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;e6c4a588931d5b10d3c735f48aba106f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;url&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_e6c4a588931d5b10d3c735f48aba106f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-664199281</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:17</sys_created_on>
+<sys_id>2ec4a588931d5b10d3c735f48aba1079</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072d0180000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:44</sys_updated_on>
+<table/>
+<target_name>url</target_name>
+<type>Custom Operation Parameters</type>
+<update_domain>global</update_domain>
+<update_guid>66c4a588621d5b10f12cf43d4026d479</update_guid>
+<update_guid_history>66c4a588621d5b10f12cf43d4026d479:-664199281</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_custom_operation_param_eac4a588931d5b10d3c735f48aba100f</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_custom_operation_param"&gt;&lt;sa_custom_operation_param action="INSERT_OR_UPDATE"&gt;&lt;default_value/&gt;&lt;label&gt;Array serial number&lt;/label&gt;&lt;mandatory&gt;false&lt;/mandatory&gt;&lt;name&gt;serial&lt;/name&gt;&lt;operation display_value="HitachiVSP360Operation"&gt;d6c46588931d5b10d3c735f48aba10ef&lt;/operation&gt;&lt;order&gt;300&lt;/order&gt;&lt;sys_class_name&gt;sa_custom_operation_param&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:17&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;eac4a588931d5b10d3c735f48aba100f&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name&gt;serial&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_custom_operation_param_eac4a588931d5b10d3c735f48aba100f&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:17&lt;/sys_updated_on&gt;&lt;validation_regex/&gt;&lt;/sa_custom_operation_param&gt;&lt;/record_update&gt;</payload>
+<payload_hash>142331133</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:18</sys_created_on>
+<sys_id>a6c4a588931d5b10d3c735f48aba10af</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28072d11f0000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:45</sys_updated_on>
+<table/>
+<target_name>serial</target_name>
+<type>Custom Operation Parameters</type>
+<update_domain>global</update_domain>
+<update_guid>eec4a5880d1d5b10739dfcb69245f3ae</update_guid>
+<update_guid_history>eec4a5880d1d5b10739dfcb69245f3ae:142331133</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_pattern_0284138cbbc8493e766ad90d2038265e</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_pattern"&gt;&lt;sa_pattern action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;ci_type&gt;cmdb_ci_storage_server&lt;/ci_type&gt;&lt;cpattern_type&gt;3&lt;/cpattern_type&gt;&lt;description/&gt;&lt;directory&gt;false&lt;/directory&gt;&lt;enforce_proc_classy&gt;false&lt;/enforce_proc_classy&gt;&lt;has_draft&gt;false&lt;/has_draft&gt;&lt;invoke_per_account&gt;false&lt;/invoke_per_account&gt;&lt;metadata_id&gt;0284138cbbc8493e766ad90d2038265e&lt;/metadata_id&gt;&lt;name&gt;Hitachi VSP 360 - Block Storage Arrays&lt;/name&gt;&lt;ndl&gt;pattern {&amp;#13;
+	metadata {&amp;#13;
+		id = "0284138cbbc8493e766ad90d2038265e"&amp;#13;
+		name = "Hitachi VSP 360 - Block Storage Arrays"&amp;#13;
+		description = "Logs in to Hitachi VSP 360 with OAuth2 client credentials (Basic Auth credential: User name = client ID, Password = client secret) and creates a Storage Server CI for every block storage array registered in VSP 360. The Hitachi VSP 360 - Block Storage Array Details pattern then runs for each array."&amp;#13;
+		citype = "cmdb_ci_storage_server"&amp;#13;
+	}&amp;#13;
+	identification {&amp;#13;
+		name = "VSP360 Arrays"&amp;#13;
+		entry_point {type = "*"}&amp;#13;
+		find_process_strategy {strategy = NONE}&amp;#13;
+		step {&amp;#13;
+			name = "Get block arrays registered in VSP 360"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "call"&amp;#13;
+						value = "arrays"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "url"&amp;#13;
+						value = get_attr {"VSP360_address"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "serial"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "affinity"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "alias"&amp;#13;
+						value = get_attr {"CredentialAlias"}&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
+				to_var_names = "SystemVariable"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Stop on VSP 360 error"&amp;#13;
+			match {&amp;#13;
+				not_contains {&amp;#13;
+					get_attr {"SystemVariable"}&amp;#13;
+					"VSP360_ERROR"&amp;#13;
+				}&amp;#13;
+				terminate_op = graceful&amp;#13;
+				terminate_msg = "VSP 360 discovery failed. See the MID Server log for HitachiVSP360Api messages."&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Populate cmdb_ci_storage_server"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "source"&amp;#13;
+						value = "SystemVariable"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "source_column"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "table_name"&amp;#13;
+						value = "cmdb_ci_storage_server"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "target_columns"&amp;#13;
+						value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id,disk_space:items.disk_space,ram:items.ram,vendor:items.vendor,category:items.category,subcategory:items.subcategory,operational_status:items.operational_status"&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
+				to_var_names = "SystemVariable"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+	}&amp;#13;
+}&amp;#13;
+&lt;/ndl&gt;&lt;parent/&gt;&lt;serverless&gt;true&lt;/serverless&gt;&lt;source/&gt;&lt;sync_to_mid&gt;true&lt;/sync_to_mid&gt;&lt;sys_class_name&gt;sa_pattern&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:26&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;0284138cbbc8493e766ad90d2038265e&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - Block Storage Arrays&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_pattern_0284138cbbc8493e766ad90d2038265e&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 21:58:29&lt;/sys_updated_on&gt;&lt;version/&gt;&lt;/sa_pattern&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1428418847</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 21:58:30</sys_created_on>
+<sys_id>c96f71402b95db10f3dff556c891bf53</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a280dd34840000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 21:58:40</sys_updated_on>
+<table/>
+<target_name>Hitachi VSP 360 - Block Storage Arrays</target_name>
+<type>Discovery Patterns</type>
+<update_domain>global</update_domain>
+<update_guid>b46f7140c895db10306f7cad88e76953</update_guid>
+<update_guid_history>b46f7140c895db10306f7cad88e76953:-1428418847,b5d4a988e61d5b105aba6c5e325a0d33:1444801926</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sa_pattern_c812f41be8e5e356434d3aa15fe3336b</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sa_pattern"&gt;&lt;sa_pattern action="INSERT_OR_UPDATE"&gt;&lt;active&gt;true&lt;/active&gt;&lt;ci_type&gt;cmdb_ci_storage_server&lt;/ci_type&gt;&lt;cpattern_type&gt;3&lt;/cpattern_type&gt;&lt;description/&gt;&lt;directory&gt;false&lt;/directory&gt;&lt;enforce_proc_classy&gt;false&lt;/enforce_proc_classy&gt;&lt;has_draft&gt;false&lt;/has_draft&gt;&lt;invoke_per_account&gt;false&lt;/invoke_per_account&gt;&lt;metadata_id&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/metadata_id&gt;&lt;name&gt;Hitachi VSP 360 - Block Storage Array Details&lt;/name&gt;&lt;ndl&gt;pattern {&amp;#13;
+	metadata {&amp;#13;
+		id = "c812f41be8e5e356434d3aa15fe3336b"&amp;#13;
+		name = "Hitachi VSP 360 - Block Storage Array Details"&amp;#13;
+		description = "Runs for each array found by Hitachi VSP 360 - Block Storage Arrays. Reads the array, its storage pools, Fibre Channel ports and volumes (LDEVs) from VSP 360 and relates them to the Storage Server CI."&amp;#13;
+		citype = "cmdb_ci_storage_server"&amp;#13;
+	}&amp;#13;
+	identification {&amp;#13;
+		name = "VSP360 Array Details"&amp;#13;
+		entry_point {type = "*"}&amp;#13;
+		find_process_strategy {strategy = NONE}&amp;#13;
+		step {&amp;#13;
+			name = "Set VSP 360 address"&amp;#13;
+			set_attr {&amp;#13;
+				"vspUrl"&amp;#13;
+				get_attr {"storageData.comments"}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Set credential"&amp;#13;
+			set_attr {&amp;#13;
+				"vspCred"&amp;#13;
+				get_attr {"storageData.object_id"}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Set serial number"&amp;#13;
+			set_attr {&amp;#13;
+				"vspSerial"&amp;#13;
+				get_attr {"storageData.serial_number"}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Get array"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "call"&amp;#13;
+						value = "array"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "url"&amp;#13;
+						value = get_attr {"vspUrl"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "serial"&amp;#13;
+						value = get_attr {"vspSerial"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "affinity"&amp;#13;
+						value = get_attr {"vspCred"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "alias"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
+				to_var_names = "SystemVariable"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Stop on VSP 360 error"&amp;#13;
+			match {&amp;#13;
+				not_contains {&amp;#13;
+					get_attr {"SystemVariable"}&amp;#13;
+					"VSP360_ERROR"&amp;#13;
+				}&amp;#13;
+				terminate_op = graceful&amp;#13;
+				terminate_msg = "VSP 360 array details failed. See the MID Server log for HitachiVSP360Api messages."&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Populate cmdb_ci_storage_server"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "source"&amp;#13;
+						value = "SystemVariable"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "source_column"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "table_name"&amp;#13;
+						value = "cmdb_ci_storage_server"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "target_columns"&amp;#13;
+						value = "name:items.name,serial_number:items.serial_number,manufacturer:items.manufacturer,model_id:items.model_id,model_number:items.model_number,os:items.os,os_version:items.os_version,firmware_version:items.firmware_version,ip_address:items.ip_address,physical_capacity:items.physical_capacity,used_physical_capacity:items.used_physical_capacity,free_physical_capacity:items.free_physical_capacity,virtual_capacity:items.virtual_capacity,total_used_capacity:items.total_used_capacity,total_free_capacity:items.total_free_capacity,correlation_id:items.correlation_id,short_description:items.short_description,comments:items.comments,object_id:items.object_id,disk_space:items.disk_space,ram:items.ram,vendor:items.vendor,category:items.category,subcategory:items.subcategory,operational_status:items.operational_status"&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
+				to_var_names = "SystemVariable"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Get storage pools"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "call"&amp;#13;
+						value = "pools"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "url"&amp;#13;
+						value = get_attr {"vspUrl"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "serial"&amp;#13;
+						value = get_attr {"vspSerial"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "affinity"&amp;#13;
+						value = get_attr {"vspCred"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "alias"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
+				to_var_names = "PoolsJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Populate cmdb_ci_storage_pool"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "source"&amp;#13;
+						value = "PoolsJson"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "source_column"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "table_name"&amp;#13;
+						value = "cmdb_ci_storage_pool"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "target_columns"&amp;#13;
+						value = "name:items.name,pool_id:items.pool_id,object_id:items.object_id,size_bytes:items.size_bytes,free_space_bytes:items.free_space_bytes,physical_capacity:items.physical_capacity,size:items.size,free_space:items.free_space,manufacturer:items.manufacturer,free_phys_capacity:items.free_phys_capacity,disk_space:items.disk_space,num_vols:items.num_vols,correlation_id:items.correlation_id,short_description:items.short_description,vendor:items.vendor"&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
+				to_var_names = "PoolsJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Rel/Ref StorageServer And StoragePool"&amp;#13;
+			if {&amp;#13;
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}&amp;#13;
+				on_true = relation_reference {&amp;#13;
+					table1_name = "cmdb_ci_storage_server"&amp;#13;
+					table2_name = "cmdb_ci_storage_pool"&amp;#13;
+					result_table_name = "StorageServerVsStoragePool"&amp;#13;
+					unmatched_lines = keep&amp;#13;
+					relation_type = "Contains::Contained by"&amp;#13;
+					ref_direction = childToParent&amp;#13;
+					ref_field_name = "hosted_by"&amp;#13;
+				}&amp;#13;
+				on_false = nop {}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Get Fibre Channel ports"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "call"&amp;#13;
+						value = "ports"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "url"&amp;#13;
+						value = get_attr {"vspUrl"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "serial"&amp;#13;
+						value = get_attr {"vspSerial"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "affinity"&amp;#13;
+						value = get_attr {"vspCred"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "alias"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
+				to_var_names = "PortsJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Populate cmdb_ci_storage_port"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "source"&amp;#13;
+						value = "PortsJson"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "source_column"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "table_name"&amp;#13;
+						value = "cmdb_ci_storage_port"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "target_columns"&amp;#13;
+						value = "name:items.name,wwpn:items.wwpn,speed:items.speed,port_type:items.port_type,port_role:items.port_role,manufacturer:items.manufacturer,attributes:items.attributes,correlation_id:items.correlation_id,short_description:items.short_description,vendor:items.vendor"&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
+				to_var_names = "PortsJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Rel/Ref StorageServer And StoragePort"&amp;#13;
+			if {&amp;#13;
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_port[*].name"}}&amp;#13;
+				on_true = relation_reference {&amp;#13;
+					table1_name = "cmdb_ci_storage_server"&amp;#13;
+					table2_name = "cmdb_ci_storage_port"&amp;#13;
+					result_table_name = "StorageServerVsStoragePort"&amp;#13;
+					unmatched_lines = keep&amp;#13;
+					relation_type = "Owns::Owned by"&amp;#13;
+					ref_direction = childToParent&amp;#13;
+					ref_field_name = "computer"&amp;#13;
+				}&amp;#13;
+				on_false = nop {}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Get volumes"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "call"&amp;#13;
+						value = "volumes"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "url"&amp;#13;
+						value = get_attr {"vspUrl"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "serial"&amp;#13;
+						value = get_attr {"vspSerial"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "affinity"&amp;#13;
+						value = get_attr {"vspCred"}&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "alias"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "d6c46588931d5b10d3c735f48aba10ef"&amp;#13;
+				to_var_names = "VolumesJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Populate cmdb_ci_storage_volume"&amp;#13;
+			custom_operation {&amp;#13;
+				attributes {&amp;#13;
+					attribute {&amp;#13;
+						name = "source"&amp;#13;
+						value = "VolumesJson"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "source_column"&amp;#13;
+						value = ""&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "table_name"&amp;#13;
+						value = "cmdb_ci_storage_volume"&amp;#13;
+					}&amp;#13;
+					attribute {&amp;#13;
+						name = "target_columns"&amp;#13;
+						value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer,label:items.label,correlation_id:items.correlation_id,short_description:items.short_description,vendor:items.vendor"&amp;#13;
+					}&amp;#13;
+				}&amp;#13;
+				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"&amp;#13;
+				to_var_names = "VolumesJson"&amp;#13;
+				parsing_strategy = empty_strategy {}&amp;#13;
+				if_not_found_do = nop {}&amp;#13;
+				is_paginated = 0&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Rel/Ref StorageServer And StorageVolume"&amp;#13;
+			if {&amp;#13;
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_volume[*].name"}}&amp;#13;
+				on_true = relation_reference {&amp;#13;
+					table1_name = "cmdb_ci_storage_server"&amp;#13;
+					table2_name = "cmdb_ci_storage_volume"&amp;#13;
+					result_table_name = "StorageServerVsStorageVolume"&amp;#13;
+					unmatched_lines = keep&amp;#13;
+					relation_type = "Contains::Contained by"&amp;#13;
+					ref_direction = childToParent&amp;#13;
+					ref_field_name = "computer"&amp;#13;
+				}&amp;#13;
+				on_false = nop {}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+		step {&amp;#13;
+			name = "Ref StorageVolume And StoragePool"&amp;#13;
+			if {&amp;#13;
+				condition = is_not_empty {get_attr {"cmdb_ci_storage_pool[*].name"}}&amp;#13;
+				on_true = relation_reference {&amp;#13;
+					table1_name = "cmdb_ci_storage_volume"&amp;#13;
+					table2_name = "cmdb_ci_storage_pool"&amp;#13;
+					result_table_name = "StorageVolumeVsStoragePool"&amp;#13;
+					unmatched_lines = remove&amp;#13;
+					condition = eq {&amp;#13;
+						get_attr {"cmdb_ci_storage_pool[].object_id"}&amp;#13;
+						get_attr {"cmdb_ci_storage_volume[].pool_id"}&amp;#13;
+					}&amp;#13;
+					ref_direction = parentToChild&amp;#13;
+					ref_field_name = "provided_by"&amp;#13;
+				}&amp;#13;
+				on_false = nop {}&amp;#13;
+			}&amp;#13;
+		}&amp;#13;
+	}&amp;#13;
+}&amp;#13;
+&lt;/ndl&gt;&lt;parent/&gt;&lt;serverless&gt;false&lt;/serverless&gt;&lt;source/&gt;&lt;sync_to_mid&gt;true&lt;/sync_to_mid&gt;&lt;sys_class_name&gt;sa_pattern&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:31&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - Block Storage Array Details&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sa_pattern_c812f41be8e5e356434d3aa15fe3336b&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 21:58:30&lt;/sys_updated_on&gt;&lt;version/&gt;&lt;/sa_pattern&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-974549671</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 21:58:30</sys_created_on>
+<sys_id>4d6f71402b95db10f3dff556c891bf67</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a280dd35d60000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 21:58:40</sys_updated_on>
+<table/>
+<target_name>Hitachi VSP 360 - Block Storage Array Details</target_name>
+<type>Discovery Patterns</type>
+<update_domain>global</update_domain>
+<update_guid>096f71403895db1023b95aeaf107bc67</update_guid>
+<update_guid_history>096f71403895db1023b95aeaf107bc67:-974549671,b5d4a9887d1d5b106eebed62ef215053:-956866164</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
 <name>sn_pattern_outputs_7e1869c0935d5b10d3c735f48aba10e5</name>
 <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sn_pattern_outputs"&gt;&lt;sn_pattern_outputs action="INSERT_OR_UPDATE"&gt;&lt;ci_class_type&gt;cmdb_ci_storage_server&lt;/ci_class_type&gt;&lt;pattern_id display_value="Hitachi VSP 360 - Block Storage Arrays"&gt;0284138cbbc8493e766ad90d2038265e&lt;/pattern_id&gt;&lt;sys_class_name&gt;sn_pattern_outputs&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:16:47&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;7e1869c0935d5b10d3c735f48aba10e5&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sn_pattern_outputs_7e1869c0935d5b10d3c735f48aba10e5&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:16:47&lt;/sys_updated_on&gt;&lt;variable_names&gt;comments,ip_address,object_id,serial_number&lt;/variable_names&gt;&lt;/sn_pattern_outputs&gt;&lt;/record_update&gt;</payload>
 <payload_hash>877989955</payload_hash>
@@ -1705,6 +1738,106 @@ if (typeof module !== 'undefined' &amp;&amp; module.exports) { module.exports = 
 <update_domain>global</update_domain>
 <update_guid>f21869c01a5d5b107c599b920f46c5e8</update_guid>
 <update_guid_history>f21869c01a5d5b107c599b920f46c5e8:877989955</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sn_pattern_trigger_rule_0ad4a988931d5b10d3c735f48aba108b</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sn_pattern_trigger_rule"&gt;&lt;sn_pattern_trigger_rule action="INSERT_OR_UPDATE"&gt;&lt;batch_size&gt;1&lt;/batch_size&gt;&lt;parent_pattern_id display_value="Hitachi VSP 360 - Block Storage Arrays"&gt;0284138cbbc8493e766ad90d2038265e&lt;/parent_pattern_id&gt;&lt;pattern_id display_value="Hitachi VSP 360 - Block Storage Array Details"&gt;c812f41be8e5e356434d3aa15fe3336b&lt;/pattern_id&gt;&lt;script/&gt;&lt;sys_class_name&gt;sn_pattern_trigger_rule&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 20:02:32&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path/&gt;&lt;sys_id&gt;0ad4a988931d5b10d3c735f48aba108b&lt;/sys_id&gt;&lt;sys_mod_count&gt;0&lt;/sys_mod_count&gt;&lt;sys_name/&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sn_pattern_trigger_rule_0ad4a988931d5b10d3c735f48aba108b&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-16 20:02:32&lt;/sys_updated_on&gt;&lt;use_filter_script&gt;false&lt;/use_filter_script&gt;&lt;/sn_pattern_trigger_rule&gt;&lt;/record_update&gt;</payload>
+<payload_hash>1156488266</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-16 20:02:32</sys_created_on>
+<sys_id>42d4a988931d5b10d3c735f48aba108e</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a28073081e0000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-16 20:02:46</sys_updated_on>
+<table/>
+<target_name/>
+<type>Pattern Trigger Rule</type>
+<update_domain>global</update_domain>
+<update_guid>4ed4a988711d5b10aed4bc4e6c32a38d</update_guid>
+<update_guid_history>4ed4a988711d5b10aed4bc4e6c32a38d:1156488266</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_script_d20086042b95db10f3dff556c891bf2a</name>
+<payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;true&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;cmdb_ci&lt;/collection&gt;&lt;condition&gt;current.correlation_id.toString().indexOf('vsp360:') == 0&lt;/condition&gt;&lt;description&gt;Turns the Manufacturer, Vendor and Model text sent by the Hitachi VSP 360 discovery patterns into references. Source: github.com/visubramaniam/snow_discover&lt;/description&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;Hitachi VSP 360 - resolve make and model&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[/*
+ * Business rule "Hitachi VSP 360 - resolve make and model" (sys_script).
+ * Table: cmdb_ci. When: before insert and update. Order: 100.
+ * Condition: current.correlation_id.toString().indexOf('vsp360:') == 0
+ *
+ * The discovery patterns send Manufacturer, Vendor and Model as text. Those are
+ * reference fields, so this rule turns the text into references with the
+ * platform's MakeAndModelJS (creating the company and model records if needed).
+ * An existing Hitachi company record is reused: the first of the names in
+ * HITACHI_NAMES found in core_company (matched without regard to case, so
+ * "HITACHI" matches "Hitachi") is used before a new one is created.
+ * SPDX-License-Identifier: MIT
+ */
+(function executeRule(current, previous) {
+    var HITACHI_NAMES = ['Hitachi', 'Hitachi Vantara', 'Hitachi Vantara LLC', 'Hitachi Data Systems', 'Hitachi, Ltd.'];
+    function isSysId(v) { return /^[0-9a-f]{32}$/.test(String(v || '')); }
+    function existingMake(name) {
+        if (String(name).toLowerCase().indexOf('hitachi') !== 0) { return name; }
+        for (var i = 0; i &lt; HITACHI_NAMES.length; i++) {
+            var co = new GlideRecord('core_company');
+            co.addQuery('name', HITACHI_NAMES[i]);
+            co.setLimit(1);
+            co.query();
+            if (co.next()) { return co.getValue('name'); }
+        }
+        return name;
+    }
+
+    var make = current.getValue('manufacturer');
+    var vendor = current.getValue('vendor');
+    var model = current.isValidField('model_id') ? current.getValue('model_id') : '';
+    var makeName = !isSysId(make) &amp;&amp; make ? make : (!isSysId(vendor) &amp;&amp; vendor ? vendor : '');
+    if (!makeName &amp;&amp; !(model &amp;&amp; !isSysId(model))) { return; }
+    if (!makeName) { makeName = current.manufacturer.getDisplayValue() || 'Hitachi Vantara'; }
+
+    makeName = existingMake(makeName);
+    var modelName = model &amp;&amp; !isSysId(model) ? model : '';
+    var mm = MakeAndModelJS.fromNames(makeName, modelName, 'hardware');
+    var makeId = mm.getManufacturerSysID();
+    if (makeId) {
+        if (!isSysId(make)) { current.setValue('manufacturer', makeId); }
+        if (current.isValidField('vendor') &amp;&amp; !isSysId(vendor)) { current.setValue('vendor', makeId); }
+    }
+    if (modelName) {
+        var modelId = mm.getModelNameSysID();
+        current.setValue('model_id', modelId || '');
+    }
+})(current, previous);
+]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;vsubramaniam&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-16 22:01:19&lt;/sys_created_on&gt;&lt;sys_customer_update&gt;false&lt;/sys_customer_update&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;d20086042b95db10f3dff556c891bf2a&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Hitachi VSP 360 - resolve make and model&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="Global" source="global"&gt;global&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_replace_on_upgrade&gt;false&lt;/sys_replace_on_upgrade&gt;&lt;sys_scope display_value="Global"&gt;global&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_d20086042b95db10f3dff556c891bf2a&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;vsubramaniam&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-17 02:30:15&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;before&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=d20086042b95db10f3dff556c891bf2a"/&gt;&lt;/record_update&gt;</payload>
+<payload_hash>-1631353581</payload_hash>
+<remote_update_set display_value="Hitachi VSP 360 Block Storage Discovery 1.0">1e94dcbc2d42f7e89d655b15c3142981</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>vsubramaniam</sys_created_by>
+<sys_created_on>2026-12-17 02:30:15</sys_created_on>
+<sys_id>259dbac093599b10d3c735f48aba104f</sys_id>
+<sys_mod_count>1</sys_mod_count>
+<sys_recorded_at>1a281d600110000001</sys_recorded_at>
+<sys_updated_by>vsubramaniam</sys_updated_by>
+<sys_updated_on>2026-12-17 02:33:23</sys_updated_on>
+<table>cmdb_ci</table>
+<target_name>Hitachi VSP 360 - resolve make and model</target_name>
+<type>Business Rule</type>
+<update_domain>global</update_domain>
+<update_guid>ad9dbac08c599b10fc531e537942f54e</update_guid>
+<update_guid_history>ad9dbac08c599b10fc531e537942f54e:-1631353581,5a008604bd95db100933f8b8d6d3822d:1526893248</update_guid_history>
 <update_set display_value=""/>
 <view/>
 </sys_update_xml>

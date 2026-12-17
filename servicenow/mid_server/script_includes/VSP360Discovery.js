@@ -322,17 +322,24 @@ var VSP360Discovery = (function () {
             virtual_capacity: toGiB(sys.subscribedCapacity),
             total_used_capacity: toGiB(used),
             total_free_capacity: toGiB(free),
+            disk_space: toGiB(total),
+            ram: sys.cacheCapacity ? String(Math.round(Number(sys.cacheCapacity) / 1048576)) : '',
+            vendor: MANUFACTURER,
+            category: 'Storage',
+            subcategory: 'Block storage',
+            operational_status: dev.connectivityStatus && dev.connectivityStatus !== 'CONNECTED' ? '2' : '1',
             correlation_id: dev.vsp360DeviceId ? 'vsp360:' + dev.vsp360DeviceId : '',
             short_description: 'Hitachi ' + model + ' S/N ' + serial + ' discovered through VSP 360',
             comments: str(baseUrl)
         };
     }
 
-    function mapPool(serial, pool) {
+    function mapPool(serial, pool, volumeCount) {
         var size = Number(pool.capacityInBytes || 0), used = Number(pool.usedCapacityInBytes || 0);
         var free = Math.max(size - used, 0);
+        var name = str(pool.label || ('Pool ' + pool.storagePoolId));
         return {
-            name: str(pool.label || ('Pool ' + pool.storagePoolId)),
+            name: name,
             pool_id: str(pool.storagePoolId),
             object_id: poolKey(serial, pool.storagePoolId),
             size_bytes: str(size),
@@ -340,7 +347,13 @@ var VSP360Discovery = (function () {
             physical_capacity: toGiB(size),
             size: toGiB(size) + ' GB',
             free_space: toGiB(free) + ' GB',
+            free_phys_capacity: toGiB(free),
+            disk_space: toGiB(size),
+            num_vols: volumeCount === undefined || volumeCount === null ? '' : String(volumeCount),
+            correlation_id: 'vsp360:' + poolKey(serial, pool.storagePoolId),
+            short_description: 'Pool ' + pool.storagePoolId + ' (' + name + ') on Hitachi array S/N ' + serial,
             manufacturer: MANUFACTURER,
+            vendor: MANUFACTURER,
             parent_serial_number: serial
         };
     }
@@ -353,7 +366,13 @@ var VSP360Discovery = (function () {
             speed: str(port.speed),
             port_type: str(port.portMode),
             port_role: attrs.join(','),
+            attributes: [port.topology ? 'topology=' + port.topology : '', port.type ? 'type=' + port.type : '',
+                port.securitySwitchEnabled === undefined || port.securitySwitchEnabled === null ? '' : 'lun_security=' + port.securitySwitchEnabled]
+                .filter(function (x) { return x; }).join(','),
+            correlation_id: 'vsp360:' + serial + ':port:' + str(port.storagePortId),
+            short_description: 'Fibre Channel port ' + str(port.storagePortId) + ' on Hitachi array S/N ' + serial,
             manufacturer: MANUFACTURER,
+            vendor: MANUFACTURER,
             parent_serial_number: serial
         };
     }
@@ -370,7 +389,12 @@ var VSP360Discovery = (function () {
             used_size_bytes: str(vol.usedCapacity),
             free_space_bytes: str(vol.availableCapacity),
             size: toGiB(size) + ' GB',
-            state: str(vol.status),
+            state: vol.provisioningStatus === 'ATTACHED' ? 'in_use' : (vol.provisioningStatus === 'UNATTACHED' ? 'available' : ''),
+            label: str(vol.label),
+            correlation_id: 'vsp360:' + serial + ':ldev:' + ldev,
+            short_description: 'LDEV ' + ldev + (vol.poolName ? ' in pool ' + vol.poolName : '') + ' on Hitachi array S/N ' + serial +
+                (vol.provisioningStatus ? ' (' + vol.provisioningStatus.toLowerCase() + (vol.status ? ', ' + String(vol.status).toLowerCase() : '') + ')' : ''),
+            vendor: MANUFACTURER,
             provisioning_type: attrs.indexOf('THIN') >= 0 ? 'thin' : 'thick',
             storage_type: 'block',
             lun: (vol.luns || []).join(','),
@@ -415,8 +439,17 @@ var VSP360Discovery = (function () {
     }
 
     function listPoolRows(client, serial) {
-        var pools = client.listPools(serial), out = [], i;
-        for (i = 0; i < pools.length; i++) { out.push(mapPool(str(serial), pools[i])); }
+        var pools = client.listPools(serial), out = [], counts = {}, vols, i, k;
+        try {
+            vols = client.listVolumes(serial);
+            for (i = 0; i < vols.length; i++) {
+                k = String(vols[i].poolId);
+                counts[k] = (counts[k] || 0) + 1;
+            }
+        } catch (e) { counts = null; }
+        for (i = 0; i < pools.length; i++) {
+            out.push(mapPool(str(serial), pools[i], counts ? (counts[String(pools[i].storagePoolId)] || 0) : null));
+        }
         return out;
     }
 
