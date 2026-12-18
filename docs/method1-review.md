@@ -54,3 +54,6 @@ Two business rules then relate volumes and host disks with the same NAA. See
 
 The NAA is not derived from serial and LDEV number: a global-active device pair reports the
 virtual storage machine's NAA, which differs from the one computed from the physical array.
+
+Coverage depends on what Analytics monitors. In testing, 88 volumes were linked to 224 host
+disks, and 226 Hitachi host disks stayed unlinked because no monitored host sees their volumes.

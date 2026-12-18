@@ -102,6 +102,17 @@ Tested on a lab VSP 360 with four registered block arrays: one run created
 4 storage servers, 5 storage pools, 48 FC ports, 951 volumes and about 1,000 relationships in
 about a minute.
 
+Tested at a second site on VSP 360 1.4 with three arrays and about 2,400 volumes. Across both
+sites, after server and VMware discovery had found the hosts, the host disk rules created 232
+links from 88 volumes to 224 host disks: disks on 28 ESXi hosts found through vCenter, and Linux
+multipath disks.
+
+**Host disk linking needs the hosts discovered too.** Run ServiceNow server discovery for
+Linux and Windows hosts, and VMware discovery with a vCenter credential for ESXi hosts. A disk
+is linked only when VSP 360 Analytics knows its volume's NAA. Analytics learns NAAs from the
+hosts it monitors, so a disk whose volume no monitored host sees stays unlinked (226 Hitachi
+disks in the test). Adding those hosts or their vCenter to VSP 360 Analytics closes the gap.
+
 ## Check access before you import
 
 `tools/preview.js` runs the same discovery code without ServiceNow and prints what would be

@@ -114,3 +114,10 @@ the same NAA in *Serial number*, *Device ID* or *Name*, as `naa.6006…` (VMware
 
 Relationships are added, not removed: one left by a disk that moved to another volume stays
 until the disk or volume is retired.
+
+Host disks must be in the CMDB first. Server discovery finds Linux and Windows disks (Linux
+multipath disks carry the `36006…` WWID), and VMware discovery, which needs a vCenter
+credential, finds ESXi disks (`naa.6006…`). In testing, 88 volumes were linked to 224 disks on
+28 ESXi hosts and two Linux hosts (232 links). Another 226 Hitachi host disks stayed unlinked
+because Analytics had no NAA for their volumes: no host that Analytics monitors sees those
+LDEVs. To link them, add those hosts, or their vCenter, to VSP 360 Analytics.
