@@ -50,7 +50,11 @@ Discovery schedule (Serverless, MID Server)
        • GET /api/v1/fleet/storage-systems/{serial}/storage-pools
        • GET /api/v1/fleet/storage-systems/{serial}/storage-ports
        • GET /api/v1/fleet/storage-systems/{serial}/volumes
+       • POST /api/v1/analytics/dbapi.do                    (volume NAA IDs, from VSP 360 Analytics)
        → pools, FC ports, volumes and their relationships
+           │  business rules, on save
+           ▼
+     volume Exports to host disks (server or VMware discovery) with the same NAA
 ```
 
 The REST calls are made by two MID Server Script Includes:
