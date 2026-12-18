@@ -19,14 +19,16 @@ SMI-S/CIM providers or Configuration Manager servers are needed.
 | Block array (VSP One Block, VSP E/G/F, VSP 5000) | `cmdb_ci_storage_server` | `name`, `serial_number`, `model_id`, `firmware_version`, `ip_address`, capacity fields (GB), `correlation_id = vsp360:<device id>` | Main CI |
 | Storage pool | `cmdb_ci_storage_pool` | `name`, `pool_id`, `object_id = <serial>:pool:<id>`, `size_bytes`, `free_space_bytes` | Array *Contains* pool, `hosted_by` |
 | Fibre Channel port | `cmdb_ci_storage_port` | `name` (e.g. CL1-B), `wwpn`, `speed`, `port_type`, `port_role` | Array *Owns* port, `computer` |
-| Volume (LDEV) | `cmdb_ci_storage_volume` | `name`, `volume_id` (CU:LDEV, e.g. 00:01:2C), `object_id = <serial>:ldev:<id>`, `size_bytes`, `used_size_bytes`, `provisioning_type`, `lun` | Array *Contains* volume, `computer`; pool `provided_by` |
+| Volume (LDEV) | `cmdb_ci_storage_volume` | `name`, `volume_id` (CU:LDEV, e.g. 00:01:2C), `object_id = <serial>:ldev:<id>`, `size_bytes`, `used_size_bytes`, `provisioning_type`, `lun`, `serial_number` = NAA from VSP 360 Analytics | Array *Contains* volume, `computer`; pool `provided_by`; volume *Exports to* host disks with the same NAA |
 
 Software-defined storage clusters (VSP One SDS), switches, hosts and hypervisors that are
 also registered in VSP 360 are skipped. iSCSI and NVMe/TCP ports are not mapped yet (they
 have no WWPN). Every CI also gets `vendor`, `short_description` and a `correlation_id` that
 starts with `vsp360:`; arrays get `category`, `subcategory`, `disk_space`, `ram` and
 `operational_status`, pools `num_vols` and `free_phys_capacity`, and volumes `label` and
-`state` (in use or available). See [docs/cmdb-mapping.md](docs/cmdb-mapping.md) for every field.
+`state` (in use or available). See [docs/cmdb-mapping.md](docs/cmdb-mapping.md) for every field,
+and [Host disks](docs/cmdb-mapping.md#host-disks) for how volumes are linked to the host disks
+that server and VMware discovery find.
 
 The relationships and identifiers follow the conventions of ServiceNow's out-of-box storage
 patterns, so the CIs reconcile through the standard Identification and Reconciliation
@@ -71,14 +73,16 @@ that can reach VSP 360 on HTTPS (443), and VSP 360 with a service account.
 
 1. **VSP 360 service account.** In VSP 360 create a service account with view access to the
    block storage devices (an access policy that grants view on the block device type), and note
-   its client ID and client secret.
+   its client ID and client secret. Give it read access to VSP 360 Analytics too, so that volumes
+   get their NAA IDs for host disk linking.
 2. **Import the update set.** In ServiceNow open *System Update Sets > Retrieved Update Sets*,
    import [`update_set/hitachi_vsp360_block_storage_discovery.xml`](update_set), preview and
    commit it. It contains the two patterns, the trigger rule and output configuration that make
    the first pattern start the second for each array, the pattern input parameters, the related
    CI types, the custom operation, its ECC queue authorization policies, the two MID Server
-   Script Includes and a business rule that turns the manufacturer, vendor and model names into
-   references. It does not contain a credential or a schedule.
+   Script Includes, a business rule that turns the manufacturer, vendor and model names into
+   references, and the script include and two business rules that relate volumes to host disks
+   by NAA. It does not contain a credential or a schedule.
 3. **Credential.** *Discovery > Credentials > New > Basic Auth*: User name = VSP 360 client ID,
    Password = client secret. Optionally give it a credential alias and pass that alias as the
    `CredentialAlias` input below.

@@ -1,5 +1,5 @@
 /*
- * Business rule "Hitachi VSP 360 - link host disk to volume" (sys_script).
+ * Business rule "Hitachi VSP 360 - link disk to volume" (sys_script).
  * Table: cmdb_ci_storage_device. When: after insert and update. Order: 200.
  * Condition: current.operation() == 'insert' || current.serial_number.changes() || current.device_id.changes() || current.name.changes()
  *

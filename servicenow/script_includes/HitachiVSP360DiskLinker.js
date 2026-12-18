@@ -13,8 +13,8 @@
  * The relationship is Exports to::Imports from, volume to disk, as ServiceNow
  * uses for SAN volumes exported to hosts.
  *
- * Called by the business rules "Hitachi VSP 360 - link volume to host disks"
- * (cmdb_ci_storage_volume) and "Hitachi VSP 360 - link host disk to volume"
+ * Called by the business rules "Hitachi VSP 360 - link volume to disks"
+ * (cmdb_ci_storage_volume) and "Hitachi VSP 360 - link disk to volume"
  * (cmdb_ci_storage_device).
  * SPDX-License-Identifier: MIT
  */
