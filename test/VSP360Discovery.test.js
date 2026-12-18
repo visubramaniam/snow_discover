@@ -147,3 +147,26 @@ test('fills the extra CMDB attributes on every class', () => {
   assert.match(a.volumes[0].correlation_id, /^vsp360:70249:ldev:/);
   assert.equal(a.ports[0].vendor, 'Hitachi Vantara');
 });
+
+test('reads volume NAA IDs from VSP 360 Analytics into serial_number', () => {
+  const v = D.discover(cfg(makeFake({ volumes: 4 }))).arrays[0].volumes;
+  const byId = Object.fromEntries(v.map(x => [x.volume_id, x.serial_number]));
+  assert.equal(byId['00:00:01'], '60060e80341269000091126900000001');
+  assert.equal(byId['00:00:03'], '60060e80341269000091126900000003');
+  assert.equal(byId['00:00:02'], '');
+});
+
+test('volumes still load when the Analytics API is refused', () => {
+  const v = D.discover(cfg(makeFake({ volumes: 3, analyticsStatus: 403 }))).arrays[0].volumes;
+  assert.equal(v.length, 3);
+  assert.ok(v.every(x => x.serial_number === ''));
+});
+
+test('parses Analytics disk signatures and LDEV names', () => {
+  const I = D._internal;
+  assert.equal(I.naaFromSignature('disk#vc_host-92021^naa.60060E80289E1D0050809E1D000000E5'), '60060e80289e1d0050809e1d000000e5');
+  assert.equal(I.naaFromSignature('disk#vc_host-1^mpx.vmhba32:C0:T0:L0'), '');
+  assert.equal(I.ldevFromAnalytics({ signature: 'raidLdev#840477-00^00^E5' }), '00:00:E5');
+  assert.equal(I.ldevFromAnalytics({ name: { data: '840477-00:01:7f' } }), '00:01:7F');
+  assert.equal(I.analyticsTime(Date.UTC(2026, 11, 18, 3, 4, 5)), '20261218_030405');
+});

@@ -303,7 +303,7 @@ pattern {
 					}
 					attribute {
 						name = "target_columns"
-						value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer,label:items.label,correlation_id:items.correlation_id,short_description:items.short_description,vendor:items.vendor"
+						value = "name:items.name,volume_id:items.volume_id,object_id:items.object_id,size_bytes:items.size_bytes,used_size_bytes:items.used_size_bytes,free_space_bytes:items.free_space_bytes,size:items.size,state:items.state,provisioning_type:items.provisioning_type,storage_type:items.storage_type,lun:items.lun,pool_id:items.pool_id,attributes:items.attributes,manufacturer:items.manufacturer,label:items.label,correlation_id:items.correlation_id,short_description:items.short_description,vendor:items.vendor,serial_number:items.serial_number"
 					}
 				}
 				sys_id_op = "eb6ef2e353a533003e76ddeeff7b124d"

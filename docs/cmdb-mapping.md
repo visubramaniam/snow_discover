@@ -66,6 +66,7 @@ fill them with GiB (1024³ bytes), the unit Hitachi reports. Fields ending in `_
 | size_bytes / used_size_bytes / free_space_bytes | `size` / `usedCapacity` / `availableCapacity` |
 | state | in_use when `provisioningStatus` is ATTACHED, available when UNATTACHED |
 | label | `label` |
+| serial_number | the LDEV's SCSI identifier (NAA) from VSP 360 Analytics, e.g. `60060e80289e1d0050809e1d000000e5`; empty when no host monitored by Analytics sees the LDEV |
 | provisioning_type | thin when `attributes` has THIN, else thick |
 | lun | `luns` |
 | pool_id | `<serial>:pool:<poolId>` (joins to the pool's object_id) |
@@ -90,3 +91,26 @@ company. Source:
 The rule runs when Discovery writes a change to a CI. CIs that were discovered before the rule
 was installed keep the text until they next change; saving them once (for example a list
 update that clears `vendor`) resolves them.
+
+## Host disks
+
+The volume's NAA comes from VSP 360 Analytics, which learns it from the host disks it monitors
+(vCenter, and hosts with the Analytics agent). The service account needs read access to
+Analytics; without it the volumes are still discovered, without NAA, and the MID Server log says
+why. LDEVs that no monitored host sees have no NAA.
+
+The script include **HitachiVSP360DiskLinker** and two business rules relate a VSP 360 volume to
+each host disk (`cmdb_ci_storage_device` and its subclasses, such as `cmdb_ci_disk`) that shows
+the same NAA in *Serial number*, *Device ID* or *Name*, as `naa.6006…` (VMware ESXi),
+`36006…` (Linux WWID), `wwn-0x6006…` or the plain 32 hex digits. The relationship is volume
+*Exports to::Imports from* disk, the type ServiceNow uses for SAN volumes exported to hosts.
+
+* **Hitachi VSP 360 - link volume to disks** (`cmdb_ci_storage_volume`, after insert and update,
+  when a VSP 360 volume's `serial_number` is set or changes) looks for disks already in the CMDB.
+* **Hitachi VSP 360 - link disk to volume** (`cmdb_ci_storage_device`, after insert and update,
+  when a disk's serial number, device ID or name changes) looks for the volume, so disks found
+  after the arrays are linked too. A global-active device pair has the same NAA on both
+  arrays, so its disks are related to both volumes.
+
+Relationships are added, not removed: one left by a disk that moved to another volume stays
+until the disk or volume is retired.

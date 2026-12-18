@@ -46,6 +46,11 @@ patterns do it.
 ## 4. Host-to-array mapping (Method 3) needs volume identifiers
 
 Linking host disks found by server discovery to array volumes needs the volume's SCSI
-identifier (NAA / WWN). The VSP 360 volume API does not return it, so phase 1 of this project
-does not create those links. Deriving the NAA ID from serial and LDEV number, or reading it
-from VSP 360 Analytics, is the next step.
+identifier (NAA / WWN). The VSP 360 volume API does not return it, so the details pattern reads
+it from VSP 360 Analytics (`raidLdev[=name rx <serial>-.*]/&disk`: each LDEV with the host disks
+that see it, whose signatures carry `naa.<id>`) and stores it in the volume's `serial_number`.
+Two business rules then relate volumes and host disks with the same NAA. See
+[cmdb-mapping.md](cmdb-mapping.md#host-disks).
+
+The NAA is not derived from serial and LDEV number: a global-active device pair reports the
+virtual storage machine's NAA, which differs from the one computed from the physical array.
