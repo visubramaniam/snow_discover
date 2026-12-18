@@ -60,6 +60,19 @@ function makeFake(opts = {}) {
       if (!/^Bearer tok\d+$/.test(req.headers.Authorization || '')) { return { status: 401, headers: {}, body: '' }; }
       if (opts.expireFirstToken && req.headers.Authorization === 'Bearer tok1') { return { status: 401, headers: {}, body: '' }; }
       const limit = Number(u.searchParams.get('limit') || 50), offset = Number(u.searchParams.get('offset') || 0);
+      if (u.pathname === '/api/v1/analytics/dbapi.do') {
+        if (opts.analyticsStatus) return { status: opts.analyticsStatus, headers: {}, body: '' };
+        const q = JSON.parse(req.body);
+        const m2 = /^raidLdev\[=name rx (\d+)-\.\*\]\/&disk$/.exec(q.query);
+        if (!m2 || !/^\d{8}_\d{6}$/.test(q.startTime) || !/^\d{8}_\d{6}$/.test(q.endTime)) return { status: 400, headers: {}, body: '' };
+        const result = (volumes[m2[1]] || []).filter(v => v.volumeId % 2 === 1).map(v => {
+          const h = ('000000' + v.volumeId.toString(16).toUpperCase()).slice(-6);
+          const ldev = h.slice(0, 2) + '^' + h.slice(2, 4) + '^' + h.slice(4);
+          return { signature: 'raidLdev#' + m2[1] + '-' + ldev, name: { type: 'scalar', name: 'Name', unit: '', data: m2[1] + '-' + ldev.replace(/\^/g, ':') },
+            related: [{ signature: 'disk#vsp360_vc_host-1^naa.60060e80341269000091126900' + h.toLowerCase() }] };
+        });
+        return { status: 200, headers: {}, body: JSON.stringify({ status: { completed: true, hasErrors: false }, result }) };
+      }
       let m;
       if (u.pathname === '/api/v1/vsp360/devices/inventory') {
         const p = page(devices, req.url, limit, offset);

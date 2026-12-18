@@ -169,6 +169,51 @@ var VSP360Discovery = (function () {
         return { headers: res.headers || {}, data: res.body ? JSON.parse(res.body) : null };
     };
 
+    /* POST a JSON body to a path; retries once with a fresh token on 401. */
+    Client.prototype.postJson = function (path, payload) {
+        var url = /^https?:\/\//i.test(path) ? path : this.baseUrl + path;
+        var attempt, res;
+        for (attempt = 0; attempt < 2; attempt++) {
+            res = this.http.request({
+                method: 'POST',
+                url: url,
+                headers: {
+                    'Authorization': 'Bearer ' + this.getToken(attempt > 0),
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            if (res.status !== 401) { break; }
+        }
+        if (res.status < 200 || res.status >= 300) {
+            throw new Error('VSP 360 POST ' + url + ' failed (HTTP ' + res.status + ')');
+        }
+        return res.body ? JSON.parse(res.body) : null;
+    };
+
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function analyticsTime(ms) {
+        var d = new Date(ms);
+        return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + '_' +
+            pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds());
+    }
+
+    /* VSP 360 Analytics MQL query over the last `hours` hours (UTC). */
+    Client.prototype.analyticsQuery = function (mql, hours) {
+        var end = this.now(), start = end - (hours || 24) * 3600 * 1000;
+        var data = this.postJson('/api/v1/analytics/dbapi.do?action=query&dataset=defaultDs&processSync=true', {
+            query: mql,
+            startTime: analyticsTime(start),
+            endTime: analyticsTime(end),
+            utcOffset: 'UTC+00:00'
+        });
+        if (data && data.status && data.status.hasErrors) {
+            throw new Error('VSP 360 Analytics query reported errors' + (data.error ? ': ' + data.error : ''));
+        }
+        return (data && data.result) || [];
+    };
+
     /**
      * Reads every page of a collection. pick(data) returns the page's items.
      * Follows the Link rel="next" header; if the adapter exposes no headers,
@@ -462,9 +507,55 @@ var VSP360Discovery = (function () {
         return out;
     }
 
-    function listVolumeRows(client, serial) {
-        var vols = client.listVolumes(serial), out = [], i;
-        for (i = 0; i < vols.length; i++) { out.push(mapVolume(str(serial), vols[i])); }
+    /* SCSI identifiers (NAA, e.g. 60060e80289e1d0050809e1d000000e5) of the
+     * array's LDEVs, keyed by CU:LDEV. The volume API does not return them, so
+     * they come from VSP 360 Analytics, which learns them from the host disks
+     * it monitors (vCenter, hosts with agents). LDEVs that no monitored host
+     * sees are absent. A global-active device pair reports its virtual NAA. */
+    function naaFromSignature(sig) {
+        var m = /naa\.([0-9a-fA-F]{32})(?:[^0-9a-fA-F]|$)/.exec(String(sig || ''));
+        return m ? m[1].toLowerCase() : '';
+    }
+
+    function ldevFromAnalytics(row) {
+        var name = row && row.name && row.name.data ? String(row.name.data) : '';
+        if (!name && row && row.signature) { name = String(row.signature).replace(/^raidLdev#/, '').replace(/\^/g, ':'); }
+        var m = /-([0-9A-Fa-f]{2}:[0-9A-Fa-f]{2}:[0-9A-Fa-f]{2})$/.exec(name);
+        return m ? m[1].toUpperCase() : '';
+    }
+
+    function listNaaIds(client, serial) {
+        var digits = String(serial).replace(/[^0-9]/g, '');
+        if (!digits) { return {}; }
+        var rows = client.analyticsQuery('raidLdev[=name rx ' + digits + '-.*]/&disk', 24);
+        var out = {}, i, j, ldev, naa, rel;
+        for (i = 0; i < rows.length; i++) {
+            ldev = ldevFromAnalytics(rows[i]);
+            rel = rows[i].related || [];
+            for (j = 0; ldev && j < rel.length && !out[ldev]; j++) {
+                naa = naaFromSignature(rel[j].signature);
+                if (naa) { out[ldev] = naa; }
+            }
+        }
+        return out;
+    }
+
+    /* options.naa: false skips the Analytics lookup. */
+    function listVolumeRows(client, serial, options) {
+        var vols = client.listVolumes(serial), out = [], naa = {}, i, row;
+        if (!options || options.naa !== false) {
+            try {
+                naa = listNaaIds(client, serial);
+            } catch (e) {
+                client.log('NAA IDs for ' + serial + ' not read from VSP 360 Analytics: ' + e.message);
+                naa = {};
+            }
+        }
+        for (i = 0; i < vols.length; i++) {
+            row = mapVolume(str(serial), vols[i]);
+            row.serial_number = naa[row.volume_id] || '';
+            out.push(row);
+        }
         return out;
     }
 
@@ -502,10 +593,12 @@ var VSP360Discovery = (function () {
         listPoolRows: listPoolRows,
         listPortRows: listPortRows,
         listVolumeRows: listVolumeRows,
+        listNaaIds: listNaaIds,
         discover: discover,
         _internal: {
             asList: asList, base64: base64, nextLink: nextLink, ldevDisplayId: ldevDisplayId, colonWwn: colonWwn, toGiB: toGiB,
-            mapArray: mapArray, mapPool: mapPool, mapPort: mapPort, mapVolume: mapVolume }
+            mapArray: mapArray, mapPool: mapPool, mapPort: mapPort, mapVolume: mapVolume,
+            naaFromSignature: naaFromSignature, ldevFromAnalytics: ldevFromAnalytics, analyticsTime: analyticsTime }
     };
 })();
 
